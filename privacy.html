@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นโยบายความเป็นส่วนตัว · N Ads Alert</title>
+<meta name="description" content="นโยบายความเป็นส่วนตัว วิธีลบข้อมูล และเงื่อนไขการใช้งานแอป N Ads Alert ของ N propertyNetwork">
+<meta name="theme-color" content="#C4161C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--pri:#C4161C;--ink:#1E1E24;--mute:#5E6470;--line:#E3E5E9;--bg:#FFFFFF;--soft:#FBF3F3}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "Anuphan",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  header{border-top:6px solid var(--pri);padding:28px 20px 8px;max-width:720px;margin:0 auto}
+  .brand{font-weight:700;color:var(--pri);font-size:15px;margin:0}
+  h1{font-size:30px;line-height:1.3;margin:6px 0 4px}
+  .upd{color:var(--mute);font-size:15px;margin:0}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
+  nav div{max-width:720px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto}
+  nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:6px 14px;border:1px solid var(--line);border-radius:999px}
+  nav a:hover{border-color:var(--pri);color:var(--pri)}
+  main{max-width:720px;margin:0 auto;padding:8px 20px 48px}
+  section{padding-top:20px}
+  h2{font-size:23px;line-height:1.35;margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+  section:first-child h2{border-top:0}
+  h3{font-size:18px;margin:18px 0 2px}
+  p{margin:8px 0}
+  ul,ol{padding-left:22px;margin:8px 0}
+  li{margin:4px 0}
+  .box{background:var(--soft);border-left:4px solid var(--pri);padding:12px 16px;border-radius:0 8px 8px 0;margin:12px 0}
+  a{color:var(--pri)}
+  a:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:4px}
+  .en{color:#2B2F38;font-size:16px}
+  .en h2{font-size:21px}
+  .tel{font-weight:700;white-space:nowrap}
+  footer{max-width:720px;margin:0 auto;padding:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">N propertyNetwork</p>
+  <h1>N Ads Alert: นโยบายความเป็นส่วนตัว</h1>
+  <p class="upd">ปรับปรุงล่าสุด 30 พฤศจิกายน 2569 · <a href="#en">English version</a></p>
+</header>
+<nav aria-label="หัวข้อในหน้านี้"><div>
+  <a href="#privacy">ความเป็นส่วนตัว</a>
+  <a href="#delete">ลบข้อมูล</a>
+  <a href="#terms">เงื่อนไขการใช้งาน</a>
+  <a href="#en">English</a>
+</div></nav>
+
+<main>
+<section id="privacy">
+  <h2>นโยบายความเป็นส่วนตัว</h2>
+  <p>N Ads Alert เป็นแอปใช้ภายในของ N propertyNetwork (ธรรมนูญ เดชศรี) จังหวัดกำแพงเพชร ใช้ดูและจัดการโฆษณา Facebook / Instagram ของบัญชีโฆษณาของธุรกิจเราเอง และส่งการแจ้งเตือนทาง LINE ให้ทีมงาน แอปนี้ไม่ได้เปิดให้บุคคลทั่วไปสมัครใช้ บัญชีผู้ใช้สร้างโดยเจ้าของระบบเท่านั้น</p>
+
+  <h3>ข้อมูลที่เก็บ</h3>
+  <ul>
+    <li><b>บัญชีทีมงาน:</b> ชื่อ บทบาท (เจ้าของ / ทีมยิงแอด / ดูอย่างเดียว) และการตั้งค่าการแจ้งเตือน รหัส PIN เก็บเป็นค่าแฮชพร้อม salt เท่านั้น ไม่เก็บตัวรหัสจริง</li>
+    <li><b>LINE:</b> รหัสผู้ใช้ LINE (LINE user ID) ของทีมงานที่กดเชื่อม LINE เอง ใช้เพื่อส่งการแจ้งเตือนเท่านั้น</li>
+    <li><b>Facebook:</b> รหัสเข้าถึง (access token) ของโปรไฟล์แอดมินที่เชื่อมกับแอป และชื่อโปรไฟล์นั้น สิทธิ์ที่ขอคือ ads_management, ads_read, pages_show_list, pages_read_engagement และ pages_manage_ads รหัสนี้เก็บไว้ที่เซิร์ฟเวอร์ ไม่ส่งไปที่เบราว์เซอร์</li>
+    <li><b>ข้อมูลโฆษณาของธุรกิจ:</b> ชื่อแคมเปญและโฆษณา ยอดใช้จ่าย การแสดงผล การเข้าถึง คลิก ผลลัพธ์ และยอดเงินในบัญชีโฆษณา ข้อมูลนี้เป็นตัวเลขรวมที่ Meta ให้มา ไม่มีข้อมูลส่วนตัวของคนที่เห็นโฆษณา</li>
+    <li><b>ประวัติการใช้งาน:</b> ใครทำอะไรในแอป เมื่อไหร่ ผ่านเว็บหรือ LINE</li>
+    <li><b>ข้อความถึงผู้ช่วย AI:</b> ข้อความที่ทีมงานพิมพ์ถามผู้ช่วย AI ในแอป และคำตอบที่ได้</li>
+    <li><b>การเข้าสู่ระบบ:</b> รหัสเซสชันเก็บที่เซิร์ฟเวอร์เป็นค่าแฮช และหมดอายุตามเวลา เบราว์เซอร์เก็บเฉพาะรหัสเซสชัน ธีม ขนาดตัวอักษร และแผนที่พื้นที่ที่โหลดไว้แล้ว</li>
+  </ul>
+
+  <h3>ใช้ข้อมูลเพื่ออะไร</h3>
+  <ul>
+    <li>แสดงผลโฆษณาและยอดเงินของธุรกิจให้ทีมงานดู</li>
+    <li>สร้างโฆษณาในบัญชีโฆษณาของธุรกิจ เฉพาะเมื่อทีมงานที่มีสิทธิ์กดปุ่มสั่งเอง</li>
+    <li>ส่งสรุปผลและการแจ้งเตือน (เช่น เงินในบัญชีโฆษณาใกล้หมด) ทาง LINE</li>
+    <li>ให้ผู้ช่วย AI แนะนำการปรับโฆษณา ผู้ช่วยแนะนำเท่านั้น ไม่เปลี่ยนโฆษณาเอง</li>
+  </ul>
+  <p>เราไม่ขาย ไม่ให้เช่า และไม่แชร์ข้อมูลเพื่อการโฆษณาของบุคคลอื่น</p>
+
+  <h3>บริการภายนอกที่แอปใช้</h3>
+  <ul>
+    <li><b>Meta (Facebook / Instagram):</b> อ่านข้อมูลและสร้างโฆษณาผ่าน Marketing API</li>
+    <li><b>LINE:</b> ส่งข้อความแจ้งเตือนผ่าน LINE Messaging API</li>
+    <li><b>Supabase:</b> ฐานข้อมูลและเซิร์ฟเวอร์ของแอป</li>
+    <li><b>GitHub Pages:</b> ที่เก็บหน้าเว็บของแอป</li>
+    <li><b>Anthropic (Claude):</b> ประมวลผลข้อความที่ส่งถึงผู้ช่วย AI</li>
+    <li><b>OpenStreetMap และ Google Fonts:</b> ภาพแผนที่และฟอนต์ที่หน้าเว็บโหลดมาแสดง</li>
+  </ul>
+
+  <h3>เก็บนานแค่ไหน</h3>
+  <p>เก็บไว้ตลอดที่ยังใช้แอปเพื่อธุรกิจ และลบเมื่อได้รับคำขอตามหัวข้อด้านล่าง หรือเมื่อเลิกใช้แอป ข้อมูลอยู่ในระบบที่จำกัดสิทธิ์ เข้าถึงได้เฉพาะเซิร์ฟเวอร์ของแอป</p>
+</section>
+
+<section id="delete">
+  <h2>วิธีลบข้อมูล</h2>
+  <h3>ยกเลิกสิทธิ์ Facebook ด้วยตัวเอง</h3>
+  <ol>
+    <li>เข้า Facebook ไปที่ การตั้งค่าและความเป็นส่วนตัว › การตั้งค่า</li>
+    <li>เปิดเมนู "แอปและเว็บไซต์" หรือ "การผสานรวมทางธุรกิจ"</li>
+    <li>เลือก N Ads Alert แล้วกด "ลบ"</li>
+  </ol>
+  <p>เมื่อลบแล้ว รหัสเข้าถึงที่แอปเก็บไว้จะใช้ไม่ได้ทันที</p>
+
+  <h3>ยกเลิกการเชื่อม LINE</h3>
+  <p>ในแอป ไปที่ ตั้งค่า › แท็บ "ของฉัน" แล้วกด "ยกเลิกเชื่อม" ระบบจะลบรหัสผู้ใช้ LINE ออกจากบัญชี</p>
+
+  <h3>ขอให้ลบข้อมูลทั้งหมด</h3>
+  <p>โทร <a class="tel" href="tel:0888994287">088-899-4287</a> หรือส่งข้อความหาเพจ Facebook N propertyNetwork แจ้งว่า "ขอลบข้อมูล N Ads Alert" พร้อมชื่อผู้ใช้ในแอป</p>
+  <div class="box">เราจะลบรหัสเข้าถึง Facebook รหัสผู้ใช้ LINE บัญชีผู้ใช้ ประวัติการใช้งาน และข้อความถึงผู้ช่วย AI ที่เกี่ยวกับผู้ขอ ภายใน 30 วัน แล้วแจ้งกลับเมื่อลบเสร็จ</div>
+  <p>ข้อมูลโฆษณาที่อยู่ใน Facebook เอง (เช่น แคมเปญที่สร้างไว้) อยู่ในบัญชีโฆษณาของธุรกิจ ลบหรือปิดได้ใน Meta Ads Manager</p>
+</section>
+
+<section id="terms">
+  <h2>เงื่อนไขการใช้งาน</h2>
+  <ul>
+    <li>ใช้ได้เฉพาะทีมงานที่ N propertyNetwork อนุญาต และต้องเก็บ PIN ของตัวเองเป็นความลับ</li>
+    <li>โฆษณาที่สร้างผ่านแอปอยู่ในบัญชีโฆษณาของธุรกิจ คิดเงินโดย Meta และต้องเป็นไปตามนโยบายโฆษณาของ Meta</li>
+    <li>ตัวเลขในแอปมาจาก Meta และอาจช้ากว่าใน Ads Manager ได้ ถ้าตัวเลขไม่ตรงกัน ให้ยึดตาม Ads Manager</li>
+    <li>คำแนะนำจากผู้ช่วย AI เป็นเพียงข้อเสนอ ผู้ใช้ตัดสินใจเองทุกครั้ง</li>
+    <li>เราอาจปรับหน้านี้เป็นครั้งคราว และจะแก้วันที่ "ปรับปรุงล่าสุด" ด้านบนทุกครั้ง</li>
+  </ul>
+</section>
+
+<section id="en" class="en" lang="en">
+  <h2>English version</h2>
+  <h3>Privacy Policy</h3>
+  <p>N Ads Alert is an internal tool of N propertyNetwork, Kamphaeng Phet, Thailand. It lets our team view and manage the Facebook / Instagram ads of our own business ad account and receive alerts on LINE. It is not open to the public; user accounts are created by the owner only.</p>
+  <p><b>Data we store:</b> team member name, role and notification settings (PINs are stored only as salted hashes); the LINE user ID of members who link LINE, used only to send alerts; the access token and name of the connected Facebook admin profile, with the permissions ads_management, ads_read, pages_show_list, pages_read_engagement and pages_manage_ads (kept on the server, never sent to the browser); aggregated ad performance and account balance figures provided by Meta, with no personal data about people who see the ads; an activity log of who did what and when; messages sent to the in-app AI assistant and its replies; hashed, expiring session tokens.</p>
+  <p><b>How we use it:</b> to show the business's ad results and balance, to create ads in the business ad account only when an authorized member presses the button, to send summaries and alerts on LINE, and to let the AI assistant suggest changes (it only suggests; it never changes ads by itself). We do not sell, rent or share this data for anyone else's advertising.</p>
+  <p><b>Services used:</b> Meta Marketing API, LINE Messaging API, Supabase (database and server), GitHub Pages (web hosting), Anthropic Claude (AI assistant), OpenStreetMap and Google Fonts (map tiles and fonts).</p>
+  <p><b>Retention:</b> kept while the app is used for the business, and deleted on request or when the app is no longer used.</p>
+  <h3 id="delete-en">Data Deletion Instructions</h3>
+  <ol>
+    <li>To revoke Facebook access yourself: Facebook › Settings &amp; privacy › Settings › "Apps and websites" or "Business integrations" › select N Ads Alert › Remove. The stored token stops working immediately.</li>
+    <li>To unlink LINE: in the app, open Settings › "ของฉัน" (My account) and tap "ยกเลิกเชื่อม" (Unlink).</li>
+    <li>To delete all your data: call <a class="tel" href="tel:+66888994287">+66 88 899 4287</a> or message the N propertyNetwork Facebook page with "Delete my N Ads Alert data" and your app user name. We delete the Facebook token, LINE user ID, user account, activity log and AI messages related to you within 30 days and confirm when done.</li>
+  </ol>
+  <h3>Terms of Service</h3>
+  <p>For use by team members authorized by N propertyNetwork only; keep your PIN secret. Ads created through the app belong to the business ad account, are billed by Meta and must follow Meta's advertising policies. Figures come from Meta and may lag behind Ads Manager; Ads Manager is the reference. AI suggestions are advice only. We may update this page and will change the "last updated" date above.</p>
+</section>
+</main>
+
+<footer>N propertyNetwork · กำแพงเพชร · โทร <a href="tel:0888994287">088-899-4287</a> · <a href="./">กลับไปที่แอป</a></footer>
+</body>
+</html>
