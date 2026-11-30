@@ -8,7 +8,7 @@
 <title>N Ads Alert</title>
 <script>try{if(localStorage.getItem("nads_theme")!=="light")document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{var z=localStorage.getItem("nads_fz");if(z==="1.12"||z==="1.25")document.documentElement.style.setProperty("--fzU",z)}catch(e){}</script>
-<meta name="nads-ver" content="20261126-1623">
+<meta name="nads-ver" content="20261130-1311">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -241,6 +241,10 @@
   .opt b{display:block;font-size:calc(17px * var(--fz));font-weight:600;margin:0 0 2px}
   .opt span{font-size:calc(14px * var(--fz));color:var(--mute)}
   .opt em{font-style:normal;font-size:calc(12px * var(--fz));font-weight:500;background:var(--solid);color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+  .gdet{margin:-4px 0 14px;padding:4px 16px 6px;border-left:4px solid var(--pri);background:var(--card);border-radius:0 var(--r) var(--r) 0;box-shadow:var(--shadow)}
+  .gd-r{padding:9px 0;border-bottom:1px solid var(--line)} .gd-r:last-child{border-bottom:0}
+  .gd-r b{display:block;font-size:calc(13px * var(--fz));font-weight:600;color:var(--pri);margin-bottom:1px}
+  .gd-r span{display:block;font-size:calc(15px * var(--fz));line-height:1.5;color:var(--ink)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
   .chip2{border:2px solid transparent;background:var(--card);border-radius:14px;padding:11px 14px;font-size:calc(17px * var(--fz));font-weight:600;cursor:pointer;min-width:72px;box-shadow:var(--shadow)}
   .chip2.sel{border-color:var(--pri);background:var(--pri-l);color:var(--pri)}
@@ -260,6 +264,14 @@
   .tag button{border:0;background:none;color:inherit;font-size:calc(16px * var(--fz));line-height:1;cursor:pointer;padding:0}
   .ires button{display:block;width:100%;text-align:left;border:0;background:var(--card);border-radius:12px;padding:10px 12px;margin-top:6px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow)}
   .ires small{display:block;color:var(--mute);font-size:calc(12px * var(--fz));margin-top:2px}
+  .ipre{margin:4px 0 10px}
+  .pre-l{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:6px 14px 12px;margin-top:8px}
+  .pre-r{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+  .pre-r input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--pri)}
+  .pre-r b{display:block;font-size:calc(15px * var(--fz));font-weight:600;line-height:1.4}
+  .pre-r small{display:block;font-size:calc(13px * var(--fz));color:var(--mute);margin-top:1px}
+  .pre-r.done{opacity:.6;cursor:default}
+  .pre-l .btn{margin-top:12px;width:100%}
   details.adv{margin-top:14px;background:var(--card);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
   details.adv summary{cursor:pointer;font-weight:600}
   .crtabs{margin-bottom:4px}.crtabs span{margin-left:4px;opacity:.7}
@@ -1497,6 +1509,87 @@
     reach: { ic: "👀", t: "ให้คนเห็นเยอะ", d: "เน้นให้คนในพื้นที่เห็นมากที่สุด เหมาะกับสร้างการรู้จัก" },
     traffic: { ic: "🔗", t: "ให้คนเข้าเว็บ/ลิงก์", d: "พาคนไปหน้าเว็บหรือลิงก์ที่กำหนด" },
   };
+  // คำอธิบายเจาะของแต่ละเป้าหมาย (ขึ้นใต้การ์ดที่เลือก) — ตรงกับที่แอปตั้งค่าให้จริง
+  const GOAL_DETAIL = {
+    chat: [
+      ["ลูกค้าเห็นอะไร", 'แอดมีปุ่ม "ส่งข้อความ" กดแล้วเปิด Messenger คุยกับเพจ พร้อมข้อความทักทายที่ตั้งไว้'],
+      ["Facebook หาใคร", "คนที่มีแนวโน้มจะกดทักแชตเพจ"],
+      ["นับผลเป็น", "จำนวนคนที่เริ่มแชต (ช่อง “ทักแชต” ในแอป)"],
+      ["เหมาะกับ", "ขายบ้าน ที่ดิน ห้องเช่า ที่ลูกค้าอยากถามก่อน แล้วนัดดูทรัพย์"],
+      ["ต้องรู้", "ต้องมีคนตอบแชตเร็ว ลูกค้าบางคนทักแล้วเงียบ ต้องทักตามเอง"],
+    ],
+    lead: [
+      ["ลูกค้าเห็นอะไร", "กดแอดแล้วเปิดฟอร์มใน Facebook กรอกชื่อ-เบอร์ ไม่ต้องออกจาก Facebook"],
+      ["Facebook หาใคร", "คนที่มีแนวโน้มจะกรอกฟอร์มส่งข้อมูล"],
+      ["นับผลเป็น", "จำนวนคนที่ส่งฟอร์ม (ช่อง “ลีด” ในแอป)"],
+      ["เหมาะกับ", "รับฝากขาย รวบรวมคนสนใจโครงการ อยากได้รายชื่อไปโทรตาม"],
+      ["ต้องรู้", "ต้องมีฟอร์มในเพจก่อน ได้เบอร์ง่ายแต่บางคนกรอกเล่น ควรโทรตามภายในวันเดียวกัน"],
+    ],
+    reach: [
+      ["ลูกค้าเห็นอะไร", "แอดปกติในฟีด ไม่บังคับให้ทักหรือกดลิงก์"],
+      ["Facebook หาใคร", "คนในพื้นที่ให้ได้มากคนที่สุด คนเดิมเห็นไม่เกิน 2 ครั้งใน 7 วัน"],
+      ["นับผลเป็น", "จำนวนคนที่เห็นแอด (การเข้าถึง)"],
+      ["เหมาะกับ", "เปิดตัวทรัพย์ใหม่ ให้คนในพื้นที่รู้จักแบรนด์ ดันโพสต์เดิมให้คนเห็นเพิ่ม"],
+      ["ต้องรู้", "ได้คนเห็นเยอะในงบเท่ากัน แต่ Facebook ไม่ได้หาคนที่จะทัก คนทักจึงน้อย"],
+    ],
+    traffic: [
+      ["ลูกค้าเห็นอะไร", "แอดมีปุ่มพาไปลิงก์ที่ใส่ไว้ด้านล่าง"],
+      ["Facebook หาใคร", "คนที่มีแนวโน้มจะกดลิงก์"],
+      ["นับผลเป็น", "จำนวนคลิกลิงก์"],
+      ["เหมาะกับ", "มีหน้าเว็บรายละเอียดทรัพย์ หรือหน้ารวมทรัพย์ที่อยากให้คนเข้าไปดู"],
+      ["ต้องรู้", "คลิกเยอะไม่ได้แปลว่ามีคนติดต่อ หน้าเว็บต้องเปิดบนมือถือได้ดี และมีเบอร์หรือปุ่มทักให้กด"],
+    ],
+  };
+  // กลุ่มความสนใจแนะนำ — คัดเลขจาก Targeting Search ของ Meta แล้ว (30 พ.ย. 2569) ให้ผู้ใช้ติ๊กเลือกเอง
+  // beauty = ขึ้นเฉพาะเพจศัลยกรรม/ความงาม · ที่เหลือ = เพจอสังหาฯ
+  const INT_PRESETS = [
+    { k: "land", t: "🌾 ที่ดินเปล่า", items: [
+      ["6003446239080", "การลงทุนด้านอสังหาริมทรัพย์ (การลงทุน)", "คนซื้อที่ดิน/ทรัพย์ไว้ลงทุน"],
+      ["6003693537583", "อสังหาริมทรัพย์ (อสังหาริมทรัพย์)", "สนใจซื้อขายอสังหาฯ"],
+      ["6003578086487", "อสังหาริมทรัพย์ (อุตสาหกรรม)", "สนใจเรื่องอสังหาฯ ทั่วไป กลุ่มใหญ่"],
+      ["6003840140052", "เกษตรกรรม (อุตสาหกรรม)", "คนทำเกษตร อาจหาที่ดินเพิ่ม"],
+      ["6002951756355", "วัสดุก่อสร้าง (วัสดุและอุปกรณ์ในอุตสาหกรรม)", "คนที่วางแผนสร้างบ้าน/อาคาร"],
+      ["6003388314512", "การลงทุน (ธุรกิจและการเงิน)", "คนมีเงินเก็บ มองหาที่ลงทุน"]] },
+    { k: "house", t: "🏠 บ้าน/ทาวน์โฮม", items: [
+      ["6849417269780", "อสังหาริมทรัพย์เพื่อการอยู่อาศัย (อสังหาริมทรัพย์)", "สนใจบ้านที่อยู่อาศัยโดยตรง"],
+      ["6778210171187", "กิจการนายหน้าอสังหาริมทรัพย์เพื่อการอยู่อาศัย (อสังหาริมทรัพย์)", "ติดตามนายหน้า/ประกาศขายบ้าน"],
+      ["6003234413249", "การต่อเติมบ้าน (บ้านและสวน)", "สนใจทำบ้าน ต่อเติมบ้าน"],
+      ["6002920953955", "การออกแบบภายใน (การออกแบบ)", "สนใจแต่งบ้าน"],
+      ["6003578086487", "อสังหาริมทรัพย์ (อุตสาหกรรม)", "สนใจเรื่องอสังหาฯ ทั่วไป กลุ่มใหญ่"]] },
+    { k: "rent", t: "🏢 ห้องเช่า/คอนโด", items: [
+      ["6003328429697", "การเช่า (อสังหาริมทรัพย์)", "สนใจเรื่องการเช่าที่อยู่"],
+      ["6003435139283", "คอนโดมิเนียม (อสังหาริมทรัพย์)", "สนใจคอนโด"],
+      ["6849417269780", "อสังหาริมทรัพย์เพื่อการอยู่อาศัย (อสังหาริมทรัพย์)", "สนใจที่อยู่อาศัย"],
+      ["6002920953955", "การออกแบบภายใน (การออกแบบ)", "สนใจแต่งห้อง"]] },
+    { k: "invest", t: "📈 นักลงทุน", items: [
+      ["6003446239080", "การลงทุนด้านอสังหาริมทรัพย์ (การลงทุน)", "ลงทุนอสังหาฯ โดยตรง"],
+      ["6003388314512", "การลงทุน (ธุรกิจและการเงิน)", "สนใจการลงทุนทั่วไป"],
+      ["6003143720966", "การเงินส่วนบุคคล (การธนาคาร)", "สนใจวางแผนการเงิน"],
+      ["6003435139283", "คอนโดมิเนียม (อสังหาริมทรัพย์)", "คอนโดไว้ปล่อยเช่า"],
+      ["6003578086487", "อสังหาริมทรัพย์ (อุตสาหกรรม)", "สนใจเรื่องอสังหาฯ ทั่วไป กลุ่มใหญ่"]] },
+    { k: "beauty", t: "💄 ความงาม/ศัลยกรรม", beauty: true, items: [
+      ["6002867432822", "ความงาม (แนวคิดทางสังคม)", "สนใจความงามทั่วไป กลุ่มใหญ่"],
+      ["6003088846792", "ร้านเสริมสวย (เครื่องสำอาง)", "ใช้บริการเสริมสวย"],
+      ["6002839660079", "เครื่องสำอาง (การดูแลสุขลักษณะส่วนบุคคล)", "สนใจเครื่องสำอาง แต่งหน้า"],
+      ["6003697330690", "ประเทศเกาหลีใต้", "สนใจเกาหลี"],
+      ["6003462731903", "ละครเกาหลี (รายการโทรทัศน์)", "ชอบซีรีส์เกาหลี"],
+      ["6003339140579", "เคป็อป (เพลง)", "แฟนเพลงเกาหลี"]] },
+  ];
+  const isBeautyPage = () => /ศัลยกรรม|ความงาม|คลินิก|เสริมสวย/.test(pageOf()?.name || "");
+  function presetBox() {
+    const beauty = isBeautyPage(), list = INT_PRESETS.filter((p) => !!p.beauty === beauty);
+    const open = list.find((p) => p.k === wz.preK), have = new Set(wz.interests.map((x) => x.id)), sel = wz.preSel || (wz.preSel = new Set());
+    let b = `<div class="ipre"><div class="wz-hint">กลุ่มแนะนำ: แตะประเภท แล้วติ๊กเลือกเองว่าจะเพิ่มอันไหน</div>
+      <div class="chips">${list.map((p) => `<button class="chip2 ${open === p ? "sel" : ""}" data-prek="${p.k}" aria-expanded="${open === p}">${p.t}</button>`).join("")}</div>`;
+    if (open) {
+      b += `<div class="pre-l">${open.items.map(([id, name, why]) => `<label class="pre-r ${have.has(id) ? "done" : ""}"><input type="checkbox" data-pre="${id}" ${have.has(id) ? "checked disabled" : sel.has(id) ? "checked" : ""}>
+        <span><b>${esc(name)}</b><small>${have.has(id) ? "เพิ่มแล้ว" : esc(why)}</small></span></label>`).join("")}
+        ${beauty ? '<div class="note info">Meta ไม่มีกลุ่ม "ศัลยกรรม" ให้เลือกโดยตรงแล้ว (ถอดตัวเลือกเรื่องสุขภาพออก) ชุดนี้เป็นกลุ่มใกล้เคียง · แอดศัลยกรรมต้องยิงอายุ 18 ปีขึ้นไป แอปตั้งขั้นต่ำ 20 อยู่แล้ว</div>' : ""}
+        <button class="btn" id="preAdd" ${sel.size ? "" : "disabled"}>${sel.size ? `เพิ่ม ${sel.size} อย่างที่ติ๊ก` : "ติ๊กอย่างน้อย 1 อย่าง"}</button></div>`;
+    }
+    return b + "</div>";
+  }
+  const goalDetail = (k) => GOAL_DETAIL[k] ? `<div class="gdet" role="note">${GOAL_DETAIL[k].map(([h, t]) => `<div class="gd-r"><b>${h}</b><span>${t}</span></div>`).join("")}</div>` : "";
   const MIME_BY_EXT = { mp4: "video/mp4", mov: "video/quicktime", m4v: "video/x-m4v", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png" };
   const wz = {};
   function wzReset() {
@@ -1833,7 +1926,7 @@
   const startOk = () => wz.startMode === "now" || (!!wz.startAt && Date.parse(new Date(wz.startAt).toISOString()) > Date.now());
   const thDateTime = (iso) => { try { return new Date(iso).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const fmtLen = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")}`;
-  const fmtSize = (a, b) => { const f = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + " ล้าน" : n >= 1e3 ? Math.round(n / 1e3) + " พัน" : String(n); return a && b ? `ประมาณ ${f(a)}–${f(b)} คน` : ""; };
+  const fmtSize = (a, b) => { const f = (n) => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + " ล้าน" : n >= 1e3 ? Math.round(n / 1e3) + " พัน" : String(n); return a && b ? `ทั้งโลกราว ${f(a)}–${f(b)} คน` : ""; }; // Meta ให้ตัวเลขทั้งโลก ไม่ใช่ในพื้นที่ยิง
   const placeOk = () => wz.placeMode === "auto" || AUTO_PL.includes(wz.goal) || ((wz.platforms.includes("facebook") || wz.platforms.includes("instagram")) && (!wz.platforms.includes("messenger") || wz.platforms.includes("facebook")));
   const PLAT_TH = { facebook: "Facebook", instagram: "Instagram", messenger: "Messenger" };
 
@@ -2457,7 +2550,7 @@
   function stepGoal() {
     let b = `<div class="wz-q">อยากได้อะไรจากแอดนี้?</div><div class="wz-hint">เลือก 1 อย่าง</div>`;
     b += Object.entries(GOAL_INFO).map(([k, g]) => `<button class="opt ${wz.goal === k ? "sel" : ""}" data-goal="${k}"><div class="ic">${g.ic}</div>
-      <div><b>${g.t}${g.rec ? "<em>แนะนำ</em>" : ""}</b><span>${g.d}</span></div></button>`).join("");
+      <div><b>${g.t}${g.rec ? "<em>แนะนำ</em>" : ""}</b><span>${g.d}</span></div></button>${wz.goal === k ? goalDetail(k) : ""}`).join("");
     if (wz.goal === "traffic") b += `<label class="f" for="wzLink">ลิงก์ปลายทาง</label><input class="inp" id="wzLink" type="url" inputmode="url" placeholder="https://npropertynetwork.com/..." value="${esc(wz.link)}">
       ${wz.link && !linkOk(wz.link.trim()) ? '<div class="note warn">ลิงก์ต้องขึ้นต้นด้วย https://</div>' : ""}`;
     if (wz.goal === "lead") {
@@ -2785,6 +2878,7 @@
       <label class="f">เพศ</label><div class="chips">${[["all", "ทุกเพศ"], ["male", "ชาย"], ["female", "หญิง"]].map(([k, t]) => `<button class="chip2 ${wz.gender === k ? "sel" : ""}" data-gender="${k}">${t}</button>`).join("")}</div>
       <label class="f" for="wzIq">ความสนใจ (ไม่ใส่ก็ได้)</label>
       <div>${wz.interests.map((x, i) => `<span class="tag">${esc(x.name)}<button data-rmi="${i}" aria-label="ลบ">×</button></span>`).join("")}</div>
+      ${presetBox()}
       <input class="inp" id="wzIq" autocomplete="off" placeholder="พิมพ์ค้นหา เช่น อสังหาริมทรัพย์ บ้าน ที่ดิน" value="${esc(wz.iq)}"><div class="ires" id="wzIres"></div>
       <div class="note info">${wz.interests.length ? "Facebook จะส่งให้คนที่สนใจอย่างใดอย่างหนึ่งในนี้" : "ไม่ใส่ = ส่งให้ทุกคนในพื้นที่และช่วงอายุ ถ้าใส่ กลุ่มจะแคบลง"}
         ${why("int", `<b>ความสนใจ = เรื่องที่ Facebook เดาว่าคนนั้นชอบ</b> (ดูจากแอดที่เคยกด เพจและโพสต์ที่มีส่วนร่วม กลุ่มที่เข้าร่วม)<ul>
@@ -3021,6 +3115,23 @@
     drawResults("i"); drawResults("x");
     box.querySelectorAll("[data-rmi]").forEach((el) => el.onclick = () => { wz.interests.splice(Number(el.dataset.rmi), 1); renderWizard(); });
     box.querySelectorAll("[data-rmx]").forEach((el) => el.onclick = () => { wz.excludes.splice(Number(el.dataset.rmx), 1); renderWizard(); });
+    box.querySelectorAll("[data-prek]").forEach((el) => el.onclick = () => { wz.preK = wz.preK === el.dataset.prek ? "" : el.dataset.prek; wz.preSel = new Set(); renderWizard(); });
+    box.querySelectorAll("[data-pre]").forEach((el) => el.onchange = () => {
+      const s = wz.preSel || (wz.preSel = new Set()); if (el.checked) s.add(el.dataset.pre); else s.delete(el.dataset.pre);
+      const btn = $("preAdd"); if (btn) { btn.disabled = !s.size; btn.textContent = s.size ? `เพิ่ม ${s.size} อย่างที่ติ๊ก` : "ติ๊กอย่างน้อย 1 อย่าง"; }
+    });
+    on("preAdd", "onclick", () => {
+      const p = INT_PRESETS.find((x) => x.k === wz.preK); if (!p || !wz.preSel?.size) return;
+      let added = 0, full = false;
+      for (const [id, name] of p.items) {
+        if (!wz.preSel.has(id) || wz.interests.some((x) => x.id === id)) continue;
+        if (wz.interests.length >= 10) { full = true; break; }
+        wz.interests.push({ id, name }); added++;
+      }
+      wz.preSel = new Set(); wz.preK = "";
+      toast(full ? `เพิ่ม ${added} อย่าง · ใส่ได้ไม่เกิน 10 อย่าง` : `เพิ่มความสนใจ ${added} อย่างแล้ว`);
+      renderWizard();
+    });
     box.querySelectorAll("[data-place]").forEach((el) => el.onclick = () => { wz.placeMode = el.dataset.place; renderWizard(); });
     box.querySelectorAll("[data-plat]").forEach((el) => el.onclick = () => {
       const k = el.dataset.plat; wz.platforms = wz.platforms.includes(k) ? wz.platforms.filter((x) => x !== k) : [...wz.platforms, k]; renderWizard();
