@@ -8,7 +8,7 @@
 <title>N Ads Alert</title>
 <script>try{if(localStorage.getItem("nads_theme")!=="light")document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{var z=localStorage.getItem("nads_fz");if(z==="1.12"||z==="1.25")document.documentElement.style.setProperty("--fzU",z)}catch(e){}</script>
-<meta name="nads-ver" content="20261130-1358">
+<meta name="nads-ver" content="20261130-1443">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -783,6 +783,11 @@
   /* ลากไฟล์มาวาง */
   body.dragging .drop{border-color:var(--pri);background:var(--pri-l)}
   body.dragging::after{content:"📥 ปล่อยไฟล์ตรงไหนก็ได้ เพื่ออัปรูป/วิดีโอ";position:fixed;inset:14px;z-index:90;pointer-events:none;display:grid;place-items:center;border:3px dashed var(--pri);border-radius:22px;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--pri-d);font-weight:700;font-size:calc(22px * var(--fz));text-align:center;padding:20px}
+  /* คอม/แท็บเล็ต: หน้าต่างเด้งขึ้นกลางจอ (มือถือยังเลื่อนขึ้นจากล่าง) */
+  @media (min-width:768px){
+    .modal{align-items:center;padding:24px}
+    .sheet{border-radius:24px;padding:24px 22px;box-shadow:0 24px 60px rgba(2,8,23,.35)}
+  }
 </style>
 </head>
 <body>
