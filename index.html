@@ -8,7 +8,7 @@
 <title>N Ads Alert</title>
 <script>try{if(localStorage.getItem("nads_theme")!=="light")document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{var z=localStorage.getItem("nads_fz");if(z==="1.12"||z==="1.25")document.documentElement.style.setProperty("--fzU",z)}catch(e){}</script>
-<meta name="nads-ver" content="20261130-1351">
+<meta name="nads-ver" content="20261130-1358">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -802,7 +802,7 @@
   <label class="f" for="nameInp">ชื่อของคุณ</label>
   <input id="nameInp" class="inp" placeholder="ชื่อหรืออีเมลที่ใช้เข้าระบบ" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
   <label class="f" for="pinInp">รหัส PIN</label>
-  <input id="pinInp" class="inp" type="password" inputmode="numeric" placeholder="••••••" autocomplete="current-password">
+  <input id="pinInp" class="inp" type="password" placeholder="••••••" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
   <div class="row2"><button class="btn" id="loginBtn">เข้าใช้งาน</button></div>
   <button class="link" id="demoBtn">ดูตัวอย่างหน้าจอ (ข้อมูลสมมติ)</button>
 </section>
@@ -1397,17 +1397,25 @@
     $("copyB").onclick = () => { try { navigator.clipboard.writeText(msg); toast("คัดลอกแล้ว ไปวางในไลน์ได้เลย"); } catch { toast("คัดลอกไม่ได้ ให้พิมพ์เอง"); } };
     $("okB").onclick = async () => { closeSheet(); await reload(); if (!st.data.me.line_linked) toast("ยังไม่เห็นการเชื่อม ลองพิมพ์ในไลน์อีกครั้ง"); };
   }
+  // เปลี่ยน PIN ผ่าน n-ads-pin (รับตัวเลขหรือตัวอักษร 6–32 ตัว)
+  async function changePin(oldPin, newPin) {
+    if (st.demo) return { ok: true };
+    const r = await fetch(st.api.replace(/\/n-ads\/?$/, "/n-ads-pin"), { method: "POST", headers: { authorization: "Bearer " + st.tok, "content-type": "application/json" }, body: JSON.stringify({ old: oldPin, new: newPin }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "เปลี่ยน PIN ไม่สำเร็จ");
+    return d;
+  }
   function pinSheet(first) {
     sheet(`<h3>${first ? "ตั้ง PIN ส่วนตัว" : "เปลี่ยน PIN"}</h3>
-      <p>${first ? "ตอนนี้ใช้ PIN ตั้งต้นอยู่ ตั้ง PIN ใหม่ของคุณเองเพื่อความปลอดภัย" : "PIN เป็นตัวเลข 6–12 หลัก ห้ามเลขเรียงหรือเลขซ้ำ"}</p>
-      <label class="f">PIN เดิม</label><input class="inp" id="pOld" type="password" inputmode="numeric">
-      <label class="f">PIN ใหม่</label><input class="inp" id="pNew" type="password" inputmode="numeric">
-      <label class="f">พิมพ์ PIN ใหม่อีกครั้ง</label><input class="inp" id="pNew2" type="password" inputmode="numeric">
+      <p>${first ? "ตอนนี้ใช้ PIN ตั้งต้นอยู่ ตั้ง PIN ใหม่ของคุณเองเพื่อความปลอดภัย" : "PIN ใช้ตัวเลขหรือตัวอักษรก็ได้ 6–32 ตัว ห้ามเว้นวรรค ห้ามตัวเดียวซ้ำทั้งหมด"}</p>
+      <label class="f">PIN เดิม</label><input class="inp" id="pOld" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <label class="f">PIN ใหม่</label><input class="inp" id="pNew" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32">
+      <label class="f">พิมพ์ PIN ใหม่อีกครั้ง</label><input class="inp" id="pNew2" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32">
       <div class="row2"><button class="btn grey" id="cancelB">${first ? "ไว้ทีหลัง" : "ยกเลิก"}</button><button class="btn" id="okB">บันทึก</button></div>`);
     $("cancelB").onclick = closeSheet;
     $("okB").onclick = async () => {
       if ($("pNew").value !== $("pNew2").value) return toast("PIN ใหม่ 2 ช่องไม่ตรงกัน");
-      try { await api("/api/me/pin", { body: { old: $("pOld").value, new: $("pNew").value } }); closeSheet(); toast("เปลี่ยน PIN แล้ว ✓"); }
+      try { await changePin($("pOld").value, $("pNew").value); closeSheet(); toast("เปลี่ยน PIN แล้ว ✓"); }
       catch (e) { toast(e.message); }
     };
   }
