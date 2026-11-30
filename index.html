@@ -8,7 +8,7 @@
 <title>N Ads Alert</title>
 <script>try{if(localStorage.getItem("nads_theme")!=="light")document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{var z=localStorage.getItem("nads_fz");if(z==="1.12"||z==="1.25")document.documentElement.style.setProperty("--fzU",z)}catch(e){}</script>
-<meta name="nads-ver" content="20261130-1443">
+<meta name="nads-ver" content="20261130-1604">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -492,7 +492,10 @@
   .readout .big{font-size:calc(48px * var(--fzD));font-weight:700;line-height:1.05;letter-spacing:-.5px;margin:0}
   .readout .days{font-size:calc(15px * var(--fz));font-weight:600;margin-top:4px}
   .readout .avg{font-size:calc(13px * var(--fz));color:var(--mute)}
-  .readout .row2{margin-top:8px;width:100%;max-width:380px}
+  .readout .balbtns{margin-top:8px;width:100%;max-width:380px}
+  .readout .balbtns .row2{margin-top:8px}
+  .readout .topgo{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-sizing:border-box;width:100%}
+  .readout .topgo .i{width:20px;height:20px}
   .readout .btn{border-radius:24px;min-height:46px;padding:0 14px}
   svg .gtr{fill:none;stroke:var(--g-track);stroke-width:14;stroke-linecap:round}
   svg .gvl{fill:none;stroke-width:14;stroke-linecap:round}
@@ -840,9 +843,12 @@
           <span class="chip" id="balSrc">-</span>
           <div class="days" id="balDays">-</div>
           <div class="avg" id="balAvg"></div>
-          <div class="row2" id="balBtns">
-            <button class="btn" id="topupBtn">บันทึกการเติมเงิน</button>
-            <button class="btn ghost" id="setBalBtn">แก้ยอดให้ตรง</button>
+          <div class="balbtns" id="balBtns">
+            <a class="btn topgo" id="topupGo" href="https://business.facebook.com/billing_hub/payment_settings/?asset_id=1293080832683830" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>เติมเงิน</a>
+            <div class="row2">
+              <button class="btn ghost" id="topupBtn">บันทึกการเติมเงิน</button>
+              <button class="btn ghost" id="setBalBtn">แก้ยอดให้ตรง</button>
+            </div>
           </div>
         </div>
         <div class="gauge" id="gSpend"></div>
@@ -1312,6 +1318,12 @@
       catch (err) { toast(err.message); $("okB").disabled = false; }
     };
   }
+  // กดเติมเงิน → เปิดหน้าชำระเงินของ Facebook (ลิงก์เดียวกับใน LINE) แล้วพอกลับมาแอป ดึงยอดใหม่ให้เอง
+  let topupAway = false;
+  $("topupGo").onclick = () => { topupAway = true; };
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && topupAway && st.tok && !st.demo) { topupAway = false; setTimeout(reload, 1500); }
+  });
   $("topupBtn").onclick = () => balanceSheet("topup");
   $("setBalBtn").onclick = () => balanceSheet("set");
 
