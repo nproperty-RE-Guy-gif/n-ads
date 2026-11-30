@@ -8,7 +8,7 @@
 <title>N Ads Alert</title>
 <script>try{if(localStorage.getItem("nads_theme")!=="light")document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{var z=localStorage.getItem("nads_fz");if(z==="1.12"||z==="1.25")document.documentElement.style.setProperty("--fzU",z)}catch(e){}</script>
-<meta name="nads-ver" content="20261130-1604">
+<meta name="nads-ver" content="20261130-1616">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -557,6 +557,23 @@
   .why .w-good::before{background:var(--green)} .why .w-ok::before,.why .w-warn::before{background:var(--g-amber)} .why .w-bad::before{background:var(--red)} .why .w-wait::before{background:var(--grey)}
   .tips{background:var(--pri-l);border-radius:12px;padding:12px 14px;margin-bottom:10px}
   .tips b{font-family:var(--disp)} .tips ul{margin:6px 0 0;padding-left:20px} .tips li{font-size:calc(14.5px * var(--fz));line-height:1.55;margin:2px 0}
+  .deep h4{font-family:var(--disp);font-size:calc(16px * var(--fz));margin:16px 0 8px}
+  .decide{border-radius:14px;padding:12px 14px;margin:4px 0 10px;background:var(--card2);border:2px solid var(--grey)}
+  .decide small{display:block;font-size:calc(12.5px * var(--fz));color:var(--mute)} .decide b{display:block;font-family:var(--disp);font-size:calc(21px * var(--fz));line-height:1.25;margin:2px 0}
+  .decide span{display:block;font-size:calc(14px * var(--fz));color:var(--mute)}
+  .d-keep{border-color:var(--green)} .d-keep b{color:var(--green)} .d-keepfix{border-color:var(--g-amber)} .d-keepfix b{color:var(--amber)}
+  .d-fix{border-color:var(--g-amber)} .d-fix b{color:var(--amber)} .d-stop{border-color:var(--red);background:var(--red-l)} .d-stop b{color:var(--red)}
+  .dmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px} .dmeta span{background:var(--card2);border-radius:99px;padding:4px 10px;font-size:calc(13px * var(--fz))}
+  .fun{display:grid;gap:6px} .fr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--card2);border-radius:12px;padding:9px 12px}
+  .fr span{font-size:calc(14px * var(--fz))} .fr b{font-family:var(--disp);font-size:calc(18px * var(--fz));text-align:right} .fr b small{font-size:calc(12px * var(--fz));color:var(--mute);font-weight:500}
+  .fr em{grid-column:1/-1;font-style:normal;font-size:calc(12.5px * var(--fz));color:var(--mute)} .fr em:empty{display:none}
+  svg.trend{width:100%;height:auto;display:block;background:var(--card2);border-radius:12px} svg.trend text{font-size:13px;fill:var(--ink);font-weight:600} svg.trend text.tk{font-size:12px;fill:var(--mute);font-weight:500}
+  svg.trend .ax{stroke:var(--line);stroke-width:1}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:calc(12.5px * var(--fz));color:var(--mute);margin:6px 0} .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+  table.dt{width:100%;border-collapse:collapse;font-size:calc(13.5px * var(--fz))} .dt th{font-weight:500;color:var(--mute);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)} .dt th:first-child,.dt td:first-child{text-align:left}
+  .dt td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap} .dt td:first-child{white-space:normal}
+  .dt tr.c-good td{color:var(--green);font-weight:600} .dt tr.c-bad td{color:var(--red)} .dt em{font-style:normal;font-size:calc(11.5px * var(--fz));background:var(--green-l);border-radius:99px;padding:1px 6px}
+  .eng{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:calc(14px * var(--fz));margin:0} .eng b{font-family:var(--disp)}
   @media (max-width:420px){ .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .cr{grid-template-columns:90px 1fr auto} }
   .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:calc(13px * var(--fz));margin-top:14px}
   .foot b{font-family:var(--disp);color:var(--pri);font-weight:600}
@@ -1204,8 +1221,8 @@
 
   // ---------- บทวิเคราะห์รายแอด (คิดจากข้อมูลที่ระบบดึงอยู่แล้ว + ต้นทุนเฉลี่ย 30 วันของบัญชี) ----------
   const GOAL_OF_LABEL = { "ทักแชต": "chat", "ลีด": "lead", "คลิกลิงก์": "traffic", "เข้าเว็บ": "traffic", "คนเห็น": "reach" };
-  const RLAB = { today: "วันนี้", yesterday: "เมื่อวาน", last_7d: "7 วันที่ผ่านมา" };
-  const RIN = { today: "วันนี้", yesterday: "เมื่อวาน", last_7d: "ช่วง 7 วันที่ผ่านมา" };
+  const RLAB = { today: "วันนี้", yesterday: "เมื่อวาน", last_7d: "7 วันที่ผ่านมา", maximum: "ตั้งแต่เริ่มยิง" };
+  const RIN = { today: "วันนี้", yesterday: "เมื่อวาน", last_7d: "ช่วง 7 วันที่ผ่านมา", maximum: "ตั้งแต่เริ่มยิง" };
   const pct1 = (x) => (Math.round(x * 10) / 10).toLocaleString("en-US");
   async function ovFor(r) {
     if (r === st.range && st.data?.snap) return st.data;
@@ -1238,7 +1255,7 @@
     // 2) คนเห็นซ้ำ
     let freqHigh = false;
     if (m.freq !== null) {
-      const lim = range === "last_7d" ? 3.5 : 2.5; freqHigh = m.freq > lim;
+      const lim = range === "maximum" ? 4 : range === "last_7d" ? 3.5 : 2.5; freqHigh = m.freq > lim;
       why.push({ l: freqHigh ? "warn" : "ok2", t: freqHigh ? `คนเดิมเห็นซ้ำเฉลี่ย ${pct1(m.freq)} ครั้ง/คน ถี่เกินไป คนอาจเริ่มเบื่อ` : `เข้าถึง ${int(m.reach)} คน เห็นซ้ำเฉลี่ย ${pct1(m.freq)} ครั้ง/คน ยังไม่ถี่เกิน` });
     }
     // 3) อัตราการกด
@@ -1270,19 +1287,212 @@
     const sub = a.goal_warn && level !== "good" ? "ตั้งเป้าหมายแอดไม่ตรงกับการหาคนทัก ดูข้อแรกด้านล่าง" : level === "good" ? "ต้นทุนดีกว่าค่าเฉลี่ยของบัญชี" : level === "bad" ? "ต้นทุนสูงหรือยังไม่มีผล ลองปรับตามด้านล่าง" : level === "wait" ? "ใช้เงินยังน้อย ข้อมูลยังไม่พอจะสรุป" : "ไม่แย่ แต่มีจุดที่ปรับให้ดีขึ้นได้";
     return { m, b: bcpr, level, title: T, sub, why, tips };
   }
+  // ---------- ข้อมูลเชิงลึกของแอด (n-ads-insight) ----------
+  const LBL_TYPES = { "ทักแชต": ["onsite_conversion.messaging_conversation_started_7d"], "ลีด": ["lead", "onsite_conversion.lead_grouped"], "คลิกลิงก์": ["link_click"], "เข้าเว็บ": ["landing_page_view"], "มีส่วนร่วม": ["post_engagement"], "ถูกใจเพจ": ["like"], "ดูวิดีโอ": ["video_view"] };
+  const A_CHAT = "onsite_conversion.messaging_conversation_started_7d", A_NEW = "onsite_conversion.messaging_first_reply",
+    A_D2 = "onsite_conversion.messaging_user_depth_2_message_send", A_D3 = "onsite_conversion.messaging_user_depth_3_message_send",
+    A_D5 = "onsite_conversion.messaging_user_depth_5_message_send", A_BLOCK = "onsite_conversion.messaging_block";
+  function resOf(r, label) {
+    if (!r) return 0;
+    if (label === "คนเห็น") return r.reach || 0;
+    if (label === "การแสดงผล") return r.imp || 0;
+    for (const t of LBL_TYPES[label] || []) { const v = r.act?.[t] || 0; if (v > 0) return v; }
+    return 0;
+  }
+  const PLAT = { facebook: "Facebook", instagram: "Instagram", messenger: "Messenger", audience_network: "แอปอื่น", threads: "Threads", whatsapp: "WhatsApp" };
+  const POS = { feed: "ฟีด", facebook_reels: "รีลส์", facebook_reels_overlay: "แถบบนรีลส์", instagram_reels: "รีลส์", story: "สตอรี่", facebook_stories: "สตอรี่", instagram_stories: "สตอรี่", messenger_stories: "สตอรี่", marketplace: "Marketplace", video_feeds: "ฟีดวิดีโอ", search: "หน้าค้นหา", instream_video: "แทรกในวิดีโอ", right_hand_column: "คอลัมน์ขวา", instagram_explore: "หน้าสำรวจ", instagram_explore_grid_home: "หน้าสำรวจ", instagram_profile_feed: "หน้าโปรไฟล์", profile_feed: "หน้าโปรไฟล์", messenger_inbox: "กล่องแชต", an_classic: "แบนเนอร์ในแอป", rewarded_video: "วิดีโอแลกรางวัล", threads_feed: "ฟีด", notification: "การแจ้งเตือน", biz_disco_feed: "ฟีดธุรกิจ" };
+  const GEN = { female: "หญิง", male: "ชาย", unknown: "ไม่ระบุเพศ" };
+  const RANK_TH = { ABOVE_AVERAGE: ["สูงกว่าค่าเฉลี่ย", "good"], AVERAGE: ["ค่าเฉลี่ย", "ok2"], BELOW_AVERAGE_35: ["ต่ำกว่าค่าเฉลี่ย (กลุ่มล่าง 35%)", "warn"], BELOW_AVERAGE_20: ["ต่ำกว่าค่าเฉลี่ย (กลุ่มล่าง 20%)", "bad"], BELOW_AVERAGE_10: ["ต่ำกว่าค่าเฉลี่ย (กลุ่มล่าง 10%)", "bad"] };
+  const LEARN_TH = { LEARNING: "Meta ยังเรียนรู้อยู่ (ช่วงแรกต้นทุนมักแกว่ง)", SUCCESS: "Meta เรียนรู้เสร็จแล้ว", FAIL: "ได้ผลน้อยเกินจน Meta เรียนรู้ไม่ผ่าน (Learning limited)" };
+  const dDate = (s) => { const d = new Date(String(s).length === 10 ? s + "T00:00:00" : s); return isNaN(d) ? "-" : d.toLocaleDateString("th-TH", { day: "numeric", month: "short" }); };
+  const pctOf = (a, b) => (b > 0 ? (a / b) * 100 : null);
+  async function insFor(id, range) {
+    st.insc = st.insc || {};
+    const k = id + "|" + range, c = st.insc[k];
+    if (c && Date.now() - c.at < (range === "today" ? 2 : 5) * 60e3) return c.d;
+    let d;
+    if (st.demo) d = demoInsight(id, range);
+    else {
+      const r = await fetch(st.api.replace(/\/n-ads\/?$/, "/n-ads-insight"), { method: "POST", headers: { authorization: "Bearer " + st.tok, "content-type": "application/json" }, body: JSON.stringify({ ad_id: id, range }) });
+      d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "ดึงข้อมูลเชิงลึกไม่สำเร็จ");
+    }
+    st.insc[k] = { at: Date.now(), d }; return d;
+  }
+  function demoInsight(id, range) {
+    const base = st.data.snap.ads.find((x) => x.ad_id === id) || {};
+    const n = range === "maximum" ? 14 : range === "last_7d" ? 7 : 1, today = new Date();
+    const days = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const dt = new Date(today - i * 86400e3), j = n - i, chat = Math.max(0, Math.round(3 + Math.sin(j) * 2 - (j > n - 3 ? 2 : 0))), imp = 2400 + j * 90;
+      days.push({ d: dt.toISOString().slice(0, 10), spend: 260 + (j % 3) * 30, imp, reach: Math.round(imp / 1.6), clicks: 70 + j, link: 40 + (j % 4), freq: 1.6, act: { [A_CHAT]: chat, [A_NEW]: Math.max(0, chat - 1), [A_D2]: Math.max(0, chat - 1), [A_D5]: Math.floor(chat / 2) } });
+    }
+    const sum = (f) => days.reduce((s, r) => s + f(r), 0), chats = sum((r) => r.act[A_CHAT]);
+    const tot = { spend: sum((r) => r.spend), imp: sum((r) => r.imp), reach: Math.round(sum((r) => r.reach) * 0.55), clicks: sum((r) => r.clicks), link: sum((r) => r.link),
+      act: { [A_CHAT]: chats, [A_NEW]: sum((r) => r.act[A_NEW]), [A_D2]: sum((r) => r.act[A_D2]), [A_D5]: sum((r) => r.act[A_D5]), [A_BLOCK]: 1, video_view: 5200, post_reaction: 64, comment: 9, post: 3, "onsite_conversion.post_save": 5 },
+      since: days[0].d, until: days[days.length - 1].d, rank: { quality: "AVERAGE", engagement: "ABOVE_AVERAGE", conversion: "BELOW_AVERAGE_35" },
+      video: { plays: 9100, thruplay: 1500, p25: 2600, p50: 1400, p75: 800, p100: 520, avg_sec: 6 } };
+    tot.freq = tot.imp / tot.reach;
+    const seg = (sh, f) => ({ spend: Math.round(tot.spend * sh), imp: Math.round(tot.imp * sh), reach: Math.round(tot.reach * sh), clicks: Math.round(tot.clicks * sh), link: Math.round(tot.link * sh), act: { [A_CHAT]: Math.round(chats * f) } });
+    return { range, ad: { id, name: base.ad_name, created: days[0].d, video: true, adset: { daily_budget: 300, learning: "SUCCESS", start: days[0].d } }, total: tot, days: n > 1 ? days : null,
+      age: [{ age: "25-34", gender: "female", ...seg(0.22, 0.3) }, { age: "35-44", gender: "female", ...seg(0.2, 0.28) }, { age: "35-44", gender: "male", ...seg(0.18, 0.2) }, { age: "25-34", gender: "male", ...seg(0.16, 0.12) }, { age: "45-54", gender: "female", ...seg(0.12, 0.1) }, { age: "18-24", gender: "male", ...seg(0.08, 0) }],
+      place: [{ platform: "facebook", position: "feed", ...seg(0.55, 0.62) }, { platform: "facebook", position: "facebook_reels", ...seg(0.2, 0.18) }, { platform: "instagram", position: "instagram_reels", ...seg(0.12, 0.08) }, { platform: "facebook", position: "marketplace", ...seg(0.08, 0.1) }, { platform: "instagram", position: "instagram_stories", ...seg(0.05, 0.02) }],
+      notes: [] };
+  }
+
+  // สัญญาณสำหรับตัดสินใจ เปิดต่อ / ปรับ / ปิด (เกณฑ์คร่าว ๆ)
+  function decideAd(r, ins, label, settings) {
+    const m = r.m, b = r.b, sig = [], t = ins.total || {}, chat = label === "ทักแชต";
+    const days = (ins.days || []).filter((x) => x.spend > 0 || x.imp > 0);
+    if (days.length >= 5) {
+      const last = days.slice(-3), prev = days.slice(0, -3), S = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
+      const lSp = S(last, (x) => x.spend), lRes = S(last, (x) => resOf(x, label)), pSp = S(prev, (x) => x.spend), pRes = S(prev, (x) => resOf(x, label));
+      const lImp = S(last, (x) => x.imp), pImp = S(prev, (x) => x.imp), lLink = S(last, (x) => x.link), pLink = S(prev, (x) => x.link);
+      if (lRes > 0 && pRes > 0) {
+        const lc = lSp / lRes, pc = pSp / pRes, ch = lc / pc - 1;
+        if (ch > 0.3) sig.push({ l: "warn", t: `3 วันล่าสุดต้นทุนแพงขึ้น ${Math.round(ch * 100)}% (${baht(pc)} → ${baht(lc)} ต่อ${label})` });
+        else if (ch < -0.2) sig.push({ l: "good", t: `3 วันล่าสุดต้นทุนถูกลง ${Math.round(-ch * 100)}% (${baht(pc)} → ${baht(lc)} ต่อ${label})` });
+        else sig.push({ l: "ok2", t: `3 วันล่าสุดต้นทุนพอ ๆ เดิม (${baht(pc)} → ${baht(lc)} ต่อ${label})` });
+      } else if (lRes === 0 && lSp >= Math.max((b || m.cpr || 100) * 1.5, 100)) sig.push({ l: "bad", t: `3 วันล่าสุดใช้ไป ${baht(lSp, 0)} แต่ยังไม่มี${label}เลย` });
+      const lCtr = pctOf(lLink, lImp), pCtr = pctOf(pLink, pImp);
+      if (lCtr !== null && pCtr && lImp >= 800 && lCtr < pCtr * 0.7) sig.push({ l: "warn", t: `คนกดดูลดลง (${pct1(pCtr)}% → ${pct1(lCtr)}%) คนอาจเริ่มเบื่อรูป/คลิปนี้` });
+      const lCpm = lImp ? (lSp / lImp) * 1000 : null, pCpm = pImp ? (pSp / pImp) * 1000 : null;
+      if (lCpm && pCpm && lCpm > pCpm * 1.3) sig.push({ l: "warn", t: `ค่าโฆษณาต่อ 1,000 ครั้งที่เห็นแพงขึ้น (${baht(pCpm, 0)} → ${baht(lCpm, 0)}) การแข่งขันสูงขึ้นหรือกลุ่มคนเริ่มตัน` });
+    }
+    if (t.freq && t.freq >= 4) sig.push({ l: "warn", t: `คนเดิมเห็นแอดนี้เฉลี่ย ${pct1(t.freq)} ครั้งแล้ว กลุ่มคนเริ่มตัน` });
+    const ranks = t.rank || {}, below = [["quality", "คุณภาพแอด"], ["engagement", "การมีส่วนร่วม"], ["conversion", "อัตราได้ผลลัพธ์"]].filter(([k]) => String(ranks[k] || "").startsWith("BELOW"));
+    if (below.length) sig.push({ l: "warn", t: `Meta ให้คะแนน${below.map((x) => x[1]).join(" และ ")}ต่ำกว่าแอดคู่แข่งที่ยิงหากลุ่มเดียวกัน` });
+    const learn = ins.ad?.adset?.learning;
+    if (learn === "FAIL") sig.push({ l: "warn", t: LEARN_TH.FAIL });
+    if (chat && t.act?.[A_CHAT] >= 5 && t.act?.[A_D2] !== undefined) {
+      const dp = pctOf(t.act[A_D2], t.act[A_CHAT]);
+      if (dp !== null && dp < 40) sig.push({ l: "warn", t: `คนทักแล้วส่งต่อ 2 ข้อความขึ้นไปแค่ ${Math.round(dp)}% ส่วนใหญ่ทักแล้วเงียบ ลองปรับข้อความทักทาย/คำถามสำเร็จรูป` });
+    }
+    const minSp = Math.max((b || 100) * 1.5, 100), waste = (ins.age || []).filter((x) => x.spend >= minSp && resOf(x, label) === 0).sort((x, y) => y.spend - x.spend)[0];
+    if (waste) sig.push({ l: "warn", t: `กลุ่ม${GEN[waste.gender] || ""} ${waste.age} ใช้ไป ${baht(waste.spend, 0)} แต่ยังไม่มี${label}` });
+
+    const warns = sig.filter((s) => s.l === "warn" || s.l === "bad").length;
+    const start = range0(ins), runDays = start ? Math.max(1, Math.ceil((Date.now() - Date.parse(start)) / 86400e3)) : null;
+    let k, title, sub;
+    if (r.level === "wait" || r.level === "idle") { k = "wait"; title = "รอดูก่อน"; sub = "ข้อมูลยังน้อย ให้วิ่งต่ออีก 2–3 วันแล้วค่อยตัดสิน"; }
+    else if (r.level === "bad") {
+      const noRes = m.res === 0 && m.spend >= Math.max((b || 0) * 3, (settings?.no_result_spend_thb || 150) * 2);
+      const tooCostly = b && m.cpr && m.cpr > b * 2 && (runDays || 0) >= 5;
+      if (noRes || tooCostly) { k = "stop"; title = "ควรปิด แล้วทำแอดใหม่"; sub = noRes ? `ใช้ไป ${baht(m.spend, 0)} ยังไม่มี${label}` : `ต้นทุนแพงกว่าค่าเฉลี่ยบัญชีเกิน 2 เท่า และวิ่งมา ${runDays} วันแล้ว`; }
+      else { k = "fix"; title = "ปรับก่อน ยังไม่ต้องปิด"; sub = "ลองปรับตามคำแนะนำด้านบน ถ้า 2–3 วันยังไม่ดีขึ้นค่อยปิด"; }
+    } else if (r.level === "good") { k = warns ? "keepfix" : "keep"; title = warns ? "เปิดต่อ แต่เตรียมรูป/ข้อความใหม่" : "เปิดต่อ"; sub = warns ? "ยังคุ้มอยู่ แต่มีสัญญาณว่าจะเริ่มแพงขึ้น" : "คุ้มกว่าค่าเฉลี่ย ถ้ามีงบเพิ่มได้ทีละ 20–30%"; }
+    else { k = warns >= 2 ? "fix" : "keepfix"; title = warns >= 2 ? "ปรับก่อน" : "เปิดต่อ + ทำแบบ B มาแข่ง"; sub = warns >= 2 ? "มีหลายจุดที่ทำให้ต้นทุนไม่ลง" : "ต้นทุนพอใช้ ลองรูป/ข้อความใหม่มาแข่ง แล้วเก็บตัวที่ถูกกว่า"; }
+    return { k, title, sub, sig, runDays, start };
+  }
+  const range0 = (ins) => ins.ad?.adset?.start || ins.ad?.created || ins.total?.since || null;
+
+  function trendSvg(days, label, b) {
+    const rows = days.slice(-45), n = rows.length, W = 600, H = 150, pad = 22, bw = (W - 8) / n;
+    const vals = rows.map((x) => resOf(x, label)), mx = Math.max(1, ...vals);
+    const bars = rows.map((x, i) => {
+      const v = vals[i], h = Math.max(v ? 4 : 2, ((H - pad - 16) * v) / mx), y = H - pad - h, cpr = v ? x.spend / v : null;
+      const c = !v ? (x.spend > 0 ? "var(--red)" : "var(--grey)") : !b ? "var(--pri)" : cpr <= b ? "var(--green)" : cpr <= b * 1.3 ? "var(--g-amber)" : "var(--red)";
+      const tip = `${dDate(x.d)} · ใช้ ${baht(x.spend, 0)} · ${label} ${int(v)}${cpr ? ` · ${baht(cpr)}/ครั้ง` : ""}`;
+      return `<rect x="${4 + i * bw + bw * 0.15}" y="${y}" width="${bw * 0.7}" height="${h}" rx="3" fill="${c}"><title>${esc(tip)}</title></rect>${n <= 14 && v ? `<text x="${4 + i * bw + bw / 2}" y="${y - 4}" text-anchor="middle">${int(v)}</text>` : ""}`;
+    }).join("");
+    const step = Math.ceil(n / 7), ticks = rows.map((x, i) => (i % step === 0 || i === n - 1) ? `<text x="${4 + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle" class="tk">${dDate(x.d)}</text>` : "").join("");
+    return `<svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}รายวัน"><line x1="0" x2="${W}" y1="${H - pad}" y2="${H - pad}" class="ax"/>${bars}${ticks}</svg>`;
+  }
+  function segTable(rows, label, nameOf, b) {
+    const list = rows.filter((x) => x.spend > 0).sort((x, y) => y.spend - x.spend).slice(0, 8);
+    if (!list.length) return "";
+    const withRes = list.filter((x) => resOf(x, label) >= 2), best = withRes.length > 1 ? withRes.reduce((p, x) => (x.spend / resOf(x, label) < p.spend / resOf(p, label) ? x : p)) : null;
+    return `<table class="dt"><thead><tr><th>กลุ่ม</th><th>ใช้ไป</th><th>${esc(label)}</th><th>ต้นทุน</th></tr></thead><tbody>${list.map((x) => {
+      const v = resOf(x, label), c = v ? x.spend / v : null;
+      const cls = x === best ? "c-good" : (!v && x.spend >= Math.max((b || 100) * 1.5, 100)) || (c && b && c > b * 1.5) ? "c-bad" : "";
+      return `<tr class="${cls}"><td>${esc(nameOf(x))}${x === best ? ' <em>ถูกสุด</em>' : ""}</td><td>${baht(x.spend, 0)}</td><td>${int(v)}</td><td>${c ? baht(c) : "-"}</td></tr>`;
+    }).join("")}</tbody></table>`;
+  }
+  function deepHtml(ins, r, a, range, settings) {
+    const label = r.m.label, t = ins.total, b = r.b;
+    if (!t) return `<div class="note info">Facebook ยังไม่มีข้อมูลเชิงลึกของช่วงนี้</div>`;
+    const dc = decideAd(r, ins, label, settings), A = t.act || {}, chat = label === "ทักแชต";
+    const cell = (k, v, s = "") => `<div><span>${k}</span><b>${v}</b>${s ? `<small>${s}</small>` : ""}</div>`;
+    const as = ins.ad?.adset || {}, budget = as.daily_budget ? `${baht(as.daily_budget, 0)}/วัน` : as.lifetime_budget ? `${baht(as.lifetime_budget, 0)} ทั้งแคมเปญ` : null;
+    let h = `<div class="decide d-${dc.k}"><small>ควรเปิดต่อหรือปิด?</small><b>${esc(dc.title)}</b><span>${esc(dc.sub)}</span></div>`;
+    if (dc.sig.length) h += `<ul class="why">${dc.sig.map((s) => `<li class="w-${s.l}">${esc(s.t)}</li>`).join("")}</ul>`;
+    h += `<div class="dmeta">${dc.start ? `<span>เริ่มวิ่ง ${dDate(dc.start)}${dc.runDays ? ` (${dc.runDays} วัน)` : ""}</span>` : ""}${budget ? `<span>งบ ${budget}</span>` : ""}${as.learning ? `<span>${esc(LEARN_TH[as.learning] || as.learning)}</span>` : ""}</div>`;
+    // เส้นทางลูกค้า
+    const steps = [["คนเห็นแอด", t.reach, "คน"], [t.link ? "คลิกลิงก์" : "คลิก", t.link || t.clicks, "ครั้ง"]];
+    if (chat) {
+      steps.push(["เริ่มทักแชต", A[A_CHAT] || 0, "คน"]);
+      if (A[A_D2] !== undefined) steps.push(["ทักต่อ 2 ข้อความขึ้นไป", A[A_D2], "คน"]);
+      if (A[A_D5] !== undefined) steps.push(["ทักต่อ 5 ข้อความขึ้นไป", A[A_D5], "คน"]);
+    } else steps.push([label, r.m.res, "ครั้ง"]);
+    h += `<h4>เส้นทางลูกค้า</h4><div class="fun">${steps.map(([k, v, u], i) => {
+      const p = i ? pctOf(v, steps[i - 1][1]) : null, cost = i >= 2 && v ? t.spend / v : null;
+      return `<div class="fr"><span>${k}</span><b>${int(v)} <small>${u}</small></b><em>${p === null ? "" : `${p < 1 ? pct1(p) : Math.round(p)}% ของขั้นก่อน`}${cost ? ` · ${baht(cost)}/คน` : ""}</em></div>`;
+    }).join("")}</div>`;
+    const extra = [];
+    if (A[A_NEW] !== undefined) extra.push(`ผู้ติดต่อใหม่ทางแชต ${int(A[A_NEW])} คน`);
+    if (A[A_BLOCK]) extra.push(`บล็อกเพจ ${int(A[A_BLOCK])} คน`);
+    if (extra.length) h += `<p class="help">${extra.join(" · ")}</p>`;
+    // ตัวเลขต้นทุน
+    const cpm = t.imp ? (t.spend / t.imp) * 1000 : null, cpc = (t.link || t.clicks) ? t.spend / (t.link || t.clicks) : null, ctr = pctOf(t.link || t.clicks, t.imp);
+    h += `<h4>ต้นทุนและความถี่</h4><div class="mgrid">${cell(`ต่อ${esc(label)}`, r.m.cpr ? baht(r.m.cpr) : "-", b ? `เฉลี่ยบัญชี ${baht(b)}` : "")}${chat && A[A_D2] ? cell("ต่อคนที่คุยต่อ", baht(t.spend / A[A_D2]), "ทัก 2 ข้อความขึ้นไป") : ""}${cell("ต่อ 1,000 ครั้งที่เห็น", cpm ? baht(cpm, 0) : "-")}${cell(t.link ? "ต่อคลิกลิงก์" : "ต่อคลิก", cpc ? baht(cpc) : "-")}${cell(t.link ? "คนคลิกลิงก์" : "คนกดดู", ctr === null ? "-" : pct1(ctr) + "%", "ของครั้งที่เห็น")}${cell("เห็นซ้ำเฉลี่ย", t.freq ? pct1(t.freq) : "-", "ครั้ง/คน")}</div>`;
+    // รายวัน
+    const days = (ins.days || []).filter((x) => x.spend > 0 || x.imp > 0);
+    if (days.length >= 2) {
+      const withRes = days.filter((x) => resOf(x, label) > 0), cp = (x) => x.spend / resOf(x, label);
+      const lo = withRes.length ? withRes.reduce((p, x) => (cp(x) < cp(p) ? x : p)) : null, hi = withRes.length ? withRes.reduce((p, x) => (cp(x) > cp(p) ? x : p)) : null;
+      const zero = days.filter((x) => resOf(x, label) === 0 && x.spend > 0).length;
+      h += `<h4>${esc(label)}รายวัน${days.length > 45 ? " (45 วันล่าสุด)" : ""}</h4>${trendSvg(days, label, b)}
+        <p class="legend"><i style="background:var(--green)"></i>ถูกกว่าเฉลี่ย <i style="background:var(--g-amber)"></i>ใกล้เฉลี่ย <i style="background:var(--red)"></i>แพง/ไม่มีผล</p>
+        <ul class="why">${lo ? `<li class="w-good">วันที่ถูกสุด ${dDate(lo.d)}: ${baht(cp(lo))} ต่อ${esc(label)} (${int(resOf(lo, label))} ครั้ง)</li>` : ""}${hi && hi !== lo ? `<li class="w-warn">วันที่แพงสุด ${dDate(hi.d)}: ${baht(cp(hi))} ต่อ${esc(label)} (${int(resOf(hi, label))} ครั้ง)</li>` : ""}${zero ? `<li class="w-${zero >= 2 ? "bad" : "ok2"}">มี ${zero} วันที่ใช้เงินแต่ไม่มี${esc(label)}</li>` : ""}</ul>`;
+    }
+    // อายุ/เพศ · ตำแหน่ง
+    if (ins.age?.length) h += `<h4>อายุและเพศ</h4>${segTable(ins.age, label, (x) => `${GEN[x.gender] || x.gender} ${x.age}`, b)}`;
+    if (ins.place?.length) h += `<h4>ตำแหน่งที่แอดขึ้น</h4>${segTable(ins.place, label, (x) => `${PLAT[x.platform] || x.platform} · ${POS[x.position] || x.position}`, b)}`;
+    // คะแนนจาก Meta
+    const rk = t.rank || {}, rkRow = (k, n) => { const v = RANK_TH[rk[k]]; return `<li class="w-${v ? v[1] : "wait"}">${n}: ${v ? v[0] : "ยังไม่มีข้อมูล"}</li>`; };
+    h += `<h4>คะแนนจาก Meta (เทียบแอดที่ยิงหากลุ่มเดียวกัน)</h4><ul class="why">${rkRow("quality", "คุณภาพแอด")}${rkRow("engagement", "การมีส่วนร่วม")}${rkRow("conversion", "อัตราได้ผลลัพธ์")}</ul>`;
+    if (!rk.quality || rk.quality === "UNKNOWN") h += `<p class="help">Meta จะให้คะแนนเมื่อแอดมีคนเห็นมากพอ</p>`;
+    // คลิป
+    const v = t.video, v3 = A.video_view || 0;
+    if (v && (v.plays || v3)) {
+      const hook = pctOf(v3, t.imp);
+      h += `<h4>คลิป</h4><div class="mgrid">${cell("ดูเกิน 3 วินาที", int(v3), hook === null ? "" : `${pct1(hook)}% ของครั้งที่เห็น`)}${cell("ดูถึง 25%", int(v.p25))}${cell("ดูถึง 50%", int(v.p50))}${cell("ดูถึง 75%", int(v.p75))}${cell("ดูจบ", int(v.p100))}${cell("ดูเฉลี่ย", v.avg_sec ? int(v.avg_sec) : "-", "วินาที")}</div>`;
+      if (hook !== null && t.imp >= 1000) h += `<p class="help">${hook < 20 ? "คนหยุดดูเกิน 3 วินาทีค่อนข้างน้อย 3 วินาทีแรกควรเปิดด้วยภาพทรัพย์ ราคา หรือทำเลให้ชัด" : "3 วินาทีแรกดึงคนได้ระดับใช้ได้"} (เกณฑ์คร่าว ๆ)</p>`;
+    }
+    // การมีส่วนร่วม
+    const eng = [["post_reaction", "กดถูกใจ/รีแอค"], ["comment", "คอมเมนต์"], ["post", "แชร์"], ["onsite_conversion.post_save", "บันทึก"]].filter(([k]) => A[k]);
+    if (eng.length) h += `<h4>การมีส่วนร่วม</h4><p class="eng">${eng.map(([k, n]) => `<span>${n} <b>${int(A[k])}</b></span>`).join("")}</p>`;
+    if (ins.notes?.length) h += `<p class="help">บางส่วนดึงจาก Facebook ไม่ได้: ${esc(ins.notes.join(" · "))}</p>`;
+    return h;
+  }
+
   async function openAdDetail(id, range) {
-    range = range || "last_7d";
+    range = range || st.adxRange || "last_7d"; st.adxRange = range;
+    const seq = (st.adxSeq = (st.adxSeq || 0) + 1);
     const base = st.data.snap.ads.find((x) => x.ad_id === id); if (!base) return;
     const head = `<div class="adx-hd">${thumbHtml(base, "th lg")}<div class="adx-t"><h3>${esc(base.ad_name)}</h3><div class="am"><span class="pill ${base.effective_status === "ACTIVE" ? "p-on" : "p-off"}">${esc(base.status_label)}</span>${base.goal_label ? `<span class="${base.goal_warn ? "gw" : ""}">${base.goal_warn ? "⚠️ " : ""}เป้าหมาย: ${esc(base.goal_label)}</span>` : ""}${base.campaign_name ? `<span>${esc(base.campaign_name)}</span>` : ""}</div></div></div>
-      <div class="seg adx-seg" id="adxSeg">${["today", "yesterday", "last_7d"].map((r) => `<button data-r="${r}" class="${r === range ? "on" : ""}">${{ today: "วันนี้", yesterday: "เมื่อวาน", last_7d: "7 วัน" }[r]}</button>`).join("")}</div>`;
+      <div class="seg adx-seg" id="adxSeg">${["today", "yesterday", "last_7d", "maximum"].map((r) => `<button data-r="${r}" class="${r === range ? "on" : ""}">${{ today: "วันนี้", yesterday: "เมื่อวาน", last_7d: "7 วัน", maximum: "ตั้งแต่เริ่ม" }[r]}</button>`).join("")}</div>`;
     sheet(`<div class="adx">${head}<div id="adxBody"><div class="empty">กำลังวิเคราะห์…</div></div></div>`);
     $("adxSeg").onclick = (e) => { const b = e.target.closest("button[data-r]"); if (b) openAdDetail(id, b.dataset.r); };
+    const live = () => seq === st.adxSeq && $("adxBody");
     try {
-      const [d, bench, d7] = await Promise.all([ovFor(range), benchGoals(), range === "today" ? ovFor("last_7d").catch(() => null) : Promise.resolve(null)]);
-      if (!$("adxBody")) return;
-      const a = d.snap?.ads.find((x) => x.ad_id === id);
-      if (!a) { $("adxBody").innerHTML = `<div class="verdict v-idle"><b>ไม่มีข้อมูล${RIN[range]}</b><span>แอดนี้ไม่ได้วิ่งหรือใช้เงินในช่วงนี้ ลองเลือกช่วงอื่น</span></div><div class="row2"><button class="btn grey" id="adxClose">ปิด</button></div>`; $("adxClose").onclick = closeSheet; return; }
-      const r = analyzeAd(a, bench, range, d7?.snap?.ads.find((x) => x.ad_id === id), d.settings), m = r.m;
+      let a, settings = st.data.settings, a7 = null, insP;
+      const bench = await benchGoals();
+      if (range === "maximum") {
+        const ins = await insFor(id, range), t = ins.total;
+        if (!live()) return;
+        if (!t || (t.spend < 1 && !t.imp)) { $("adxBody").innerHTML = `<div class="verdict v-idle"><b>ยังไม่มีข้อมูล</b><span>แอดนี้ยังไม่ได้ใช้เงินเลย</span></div><div class="row2"><button class="btn grey" id="adxClose">ปิด</button></div>`; $("adxClose").onclick = closeSheet; return; }
+        const res = resOf(t, base.result_label);
+        a = { ...base, spend: t.spend, reach: t.reach, impressions: t.imp, clicks: t.clicks, results: res, cpr: res > 0 ? t.spend / res : null };
+        insP = Promise.resolve(ins);
+      } else {
+        insP = insFor(id, range);
+        const [d, d7] = await Promise.all([ovFor(range), range === "today" ? ovFor("last_7d").catch(() => null) : Promise.resolve(null)]);
+        if (!live()) return;
+        a = d.snap?.ads.find((x) => x.ad_id === id); settings = d.settings; a7 = d7?.snap?.ads.find((x) => x.ad_id === id);
+        if (!a) { insP.catch(() => {}); $("adxBody").innerHTML = `<div class="verdict v-idle"><b>ไม่มีข้อมูล${RIN[range]}</b><span>แอดนี้ไม่ได้วิ่งหรือใช้เงินในช่วงนี้ ลองเลือกช่วงอื่น</span></div><div class="row2"><button class="btn grey" id="adxClose">ปิด</button></div>`; $("adxClose").onclick = closeSheet; return; }
+      }
+      const r = analyzeAd(a, bench, range, a7, settings), m = r.m, flim = range === "maximum" ? 4 : range === "last_7d" ? 3.5 : 2.5;
       const cell = (k, v, s = "") => `<div><span>${k}</span><b>${v}</b>${s ? `<small>${s}</small>` : ""}</div>`;
       const mx = r.b && m.cpr ? Math.max(m.cpr, r.b) : 0;
       $("adxBody").innerHTML = `<div class="verdict v-${r.level}"><b>${r.title}</b><span>${r.sub}</span></div>
@@ -1294,14 +1504,22 @@
           <div class="cr"><span>เฉลี่ยบัญชี 30 วัน</span><i style="width:${Math.max(4, (r.b / mx) * 100)}%"></i><b>${baht(r.b)}</b></div></div>` : ""}
         <ul class="why">${r.why.map((w) => `<li class="w-${w.l}">${esc(w.t)}</li>`).join("")}</ul>
         ${r.tips.length ? `<div class="tips"><b>ทำอะไรต่อ</b><ul>${r.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
-        <p class="help">สรุปจากเกณฑ์คร่าว ๆ ทั่วไป (เห็นซ้ำเกิน ${range === "last_7d" ? "3.5" : "2.5"} ครั้ง/คน ถือว่าถี่ · คนกดดูต่ำกว่า 0.8% ถือว่าน้อย) เทียบกับต้นทุนเฉลี่ย 30 วันของบัญชีนี้ ใช้ประกอบการตัดสินใจ ไม่ใช่คำรับประกันผล</p>
+        <div id="adxDeep" class="deep"><div class="empty">กำลังโหลดข้อมูลเชิงลึก…</div></div>
+        <p class="help">สรุปจากเกณฑ์คร่าว ๆ ทั่วไป (เห็นซ้ำเกิน ${flim} ครั้ง/คน ถือว่าถี่ · คนกดดูต่ำกว่า 0.8% ถือว่าน้อย) เทียบกับต้นทุนเฉลี่ย 30 วันของบัญชีนี้ ใช้ประกอบการตัดสินใจ ไม่ใช่คำรับประกันผล</p>
         <div class="row2"><button class="btn grey" id="adxClose">ปิด</button><button class="btn" id="adxAi">ให้ผู้ช่วยวิเคราะห์ละเอียด</button></div>`;
       $("adxClose").onclick = closeSheet;
+      let deepTxt = "";
       $("adxAi").onclick = () => {
-        const q = `ช่วยวิเคราะห์แอด "${a.ad_name}" (${RLAB[range]}) เป้าหมายที่ตั้งในชุดโฆษณา: ${a.goal_label || "ไม่ทราบ"}${a.goal_warn ? " (ไม่ใช่เป้าหมายทักแชต)" : ""} · ใช้ไป ${baht(m.spend, 0)}, คนเห็น ${int(m.reach)} คน, เห็นทั้งหมด ${int(m.imp)} ครั้ง${m.freq !== null ? ` (ซ้ำเฉลี่ย ${pct1(m.freq)} ครั้ง/คน)` : ""}, คลิก ${int(m.clicks)}${m.ctr !== null ? ` (${pct1(m.ctr)}%)` : ""}, ${m.label} ${int(m.res)}${m.cpr !== null ? ` ต้นทุน ${baht(m.cpr)}/ครั้ง` : ""}${r.b ? `, ค่าเฉลี่ยบัญชี 30 วัน ${baht(r.b)}/${m.label}` : ""} ตอนนี้วิ่งเป็นยังไง ควรปรับอะไร`;
+        const q = `ช่วยวิเคราะห์แอด "${a.ad_name}" (${RLAB[range]}) เป้าหมายที่ตั้งในชุดโฆษณา: ${a.goal_label || "ไม่ทราบ"}${a.goal_warn ? " (ไม่ใช่เป้าหมายทักแชต)" : ""} · ใช้ไป ${baht(m.spend, 0)}, คนเห็น ${int(m.reach)} คน, เห็นทั้งหมด ${int(m.imp)} ครั้ง${m.freq !== null ? ` (ซ้ำเฉลี่ย ${pct1(m.freq)} ครั้ง/คน)` : ""}, คลิก ${int(m.clicks)}${m.ctr !== null ? ` (${pct1(m.ctr)}%)` : ""}, ${m.label} ${int(m.res)}${m.cpr !== null ? ` ต้นทุน ${baht(m.cpr)}/ครั้ง` : ""}${r.b ? `, ค่าเฉลี่ยบัญชี 30 วัน ${baht(r.b)}/${m.label}` : ""}${deepTxt} ตอนนี้วิ่งเป็นยังไง ควรเปิดต่อ ปรับ หรือปิด`;
         closeSheet(); aiOpen(false).then(() => aiSend(q));
       };
-    } catch (e) { if ($("adxBody")) $("adxBody").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+      insP.then((ins) => {
+        if (!live() || !$("adxDeep")) return;
+        $("adxDeep").innerHTML = deepHtml(ins, r, a, range, settings);
+        const dc = ins.total ? decideAd(r, ins, m.label, settings) : null;
+        if (dc) deepTxt = ` · ข้อมูลเชิงลึก: ${dc.sig.map((s) => s.t).join("; ")}${dc.runDays ? ` · วิ่งมา ${dc.runDays} วัน` : ""}`;
+      }).catch((e) => { if (live() && $("adxDeep")) $("adxDeep").innerHTML = `<div class="note warn">ข้อมูลเชิงลึกยังโหลดไม่ได้: ${esc(e.message)} (ข้อมูลด้านบนยังใช้ได้)</div>`; });
+    } catch (e) { if (live()) $("adxBody").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
   }
 
   // ---------- ยอดเงิน ----------
