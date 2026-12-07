@@ -8,7 +8,7 @@
 <title>N Ads Alert</title>
 <script>try{if(localStorage.getItem("nads_theme")!=="light")document.documentElement.dataset.theme="dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{var z=localStorage.getItem("nads_fz");if(z==="1.12"||z==="1.25")document.documentElement.style.setProperty("--fzU",z)}catch(e){}</script>
-<meta name="nads-ver" content="20261130-1616">
+<meta name="nads-ver" content="20261207-0902">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -574,6 +574,35 @@
   .dt td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap} .dt td:first-child{white-space:normal}
   .dt tr.c-good td{color:var(--green);font-weight:600} .dt tr.c-bad td{color:var(--red)} .dt em{font-style:normal;font-size:calc(11.5px * var(--fz));background:var(--green-l);border-radius:99px;padding:1px 6px}
   .eng{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:calc(14px * var(--fz));margin:0} .eng b{font-family:var(--disp)}
+  #adList.adtab{display:block;max-width:none}
+  .adtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px} .adtools .seg{margin:0}
+  .adflt{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:260px}
+  .adflt select,.adflt input{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:calc(14px * var(--fz))}
+  .adflt input{flex:1;min-width:140px}
+  .adsum{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:calc(14px * var(--fz));color:var(--mute);margin:4px 2px 12px} .adsum b{color:var(--ink);font-family:var(--disp)}
+  .adtbl-wrap{overflow:auto;max-height:calc(100vh - 230px);background:var(--card);border-radius:16px;border:1px solid var(--line)}
+  table.adtbl{border-collapse:separate;border-spacing:0;width:100%;min-width:1320px;font-size:calc(13.5px * var(--fz))}
+  .adtbl th{position:sticky;top:0;z-index:2;background:var(--card2);color:var(--mute);font-weight:500;text-align:right;padding:10px;white-space:nowrap;border-bottom:1px solid var(--line)}
+  .adtbl th:has(button){padding:0} .adtbl th button{all:unset;cursor:pointer;display:block;padding:10px;box-sizing:border-box;width:100%;text-align:inherit} .adtbl th button.on{color:var(--ink);font-weight:700}
+  .adtbl td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+  .adtbl td small{display:block;color:var(--mute);font-size:calc(11.5px * var(--fz))}
+  .adtbl .c-n{text-align:left;position:sticky;left:0;background:var(--card);min-width:280px;max-width:380px;white-space:normal;z-index:1;box-shadow:1px 0 0 var(--line)}
+  .adtbl th.c-n{background:var(--card2);z-index:3} .adtbl .c-t{text-align:center}
+  .adtbl tr.off td:not(.c-n):not(.c-t){color:var(--mute)} .adtbl td.c-good{color:var(--green);font-weight:700} .adtbl td.c-bad{color:var(--red);font-weight:700}
+  .anm{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;min-width:0} .anm b{display:block;font-weight:600;line-height:1.35;color:var(--ink)} .anm small{display:block;color:var(--mute);font-size:calc(12px * var(--fz));margin-top:2px;line-height:1.4}
+  .anm:focus-visible,.adtbl th button:focus-visible,.swt:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:8px}
+  .rk{display:inline-block;border-radius:99px;padding:2px 8px;font-size:calc(12px * var(--fz));background:var(--card2);color:var(--mute)}
+  .rk-good{background:var(--green-l);color:var(--green)} .rk-ok{color:var(--ink)} .rk-warn{background:var(--amber-l);color:var(--amber)} .rk-bad{background:var(--red-l);color:var(--red)}
+  .swt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--fz));color:var(--mute);min-height:44px}
+  .swt i{width:38px;height:22px;border-radius:99px;background:var(--grey);position:relative;flex:none} .swt i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+  .swt.on{color:var(--green);font-weight:600} .swt.on i{background:var(--green)} .swt.on i::after{left:19px}
+  .adcards{display:none} .adc{margin:0 0 10px;padding:14px}
+  .acg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0} .acg div{background:var(--card2);border-radius:10px;padding:7px 9px;min-width:0}
+  .acg span{display:block;font-size:calc(11.5px * var(--fz));color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .acg b{display:block;font-family:var(--disp);font-size:calc(16px * var(--fz))} .acg small{display:block;font-size:calc(11px * var(--fz));color:var(--mute)}
+  .acg b.c-good{color:var(--green)} .acg b.c-bad{color:var(--red)}
+  .acr{font-size:calc(12.5px * var(--fz));color:var(--mute);display:flex;flex-wrap:wrap;gap:4px;align-items:center} .acb{display:flex;align-items:center;gap:8px;margin-top:6px}
+  @media (max-width:899px){ .adtbl-wrap{display:none} .adcards{display:block} }
+  @media (prefers-reduced-motion:reduce){ .swt i::after{transition:none} }
   @media (max-width:420px){ .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .cr{grid-template-columns:90px 1fr auto} }
   .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:calc(13px * var(--fz));margin-top:14px}
   .foot b{font-family:var(--disp);color:var(--pri);font-weight:600}
@@ -1101,7 +1130,7 @@
     const { snap, settings, quota } = d;
     if (!snap) { renderNoData(); return; }
     ["home", "new", "ads", "set"].forEach((t) => $("tab-" + t).classList.toggle("hide", st.tab !== t));
-    $("rangeSeg").classList.toggle("hide", st.tab === "set" || st.tab === "new");
+    $("rangeSeg").classList.toggle("hide", st.tab === "set" || st.tab === "new" || st.tab === "ads");
     $("hTitle").textContent = { home: "ภาพรวม", new: "ยิงแอดใหม่", ads: "แอดทั้งหมด", set: "ตั้งค่า" }[st.tab];
     const canAds = can("ads"), canMoney = can("money"), owner = can("team");
     document.querySelector('nav button[data-t="new"]').classList.toggle("hide", !canAds);
@@ -1169,17 +1198,8 @@
     $("runMore").classList.toggle("hide", snap.ads.length <= runs.length);
     $("quota").innerHTML = `<span>อัปเดต ${hhmm} น.</span><b>ประเมินตรงขายไวแบบไม่มโน</b>`;
 
-    // รายการแอด
-    $("adList").innerHTML = snap.ads.length ? snap.ads.map((a) => {
-      const on = a.effective_status === "ACTIVE", bad = ["DISAPPROVED", "WITH_ISSUES"].includes(a.effective_status);
-      const btn = !canAds ? "" : on ? `<button class="btn ghost" data-act="pause" data-id="${esc(a.ad_id)}">⏸ หยุดแอดนี้</button>`
-        : a.status === "PAUSED" ? `<button class="btn" data-act="resume" data-id="${esc(a.ad_id)}">▶ เปิดแอดนี้</button>` : "";
-      return `<div class="card ad"><div class="top">${thumbHtml(a, "th sm")}<div class="name">${esc(a.ad_name)}<div class="camp">${esc(a.campaign_name)}</div></div>
-        <span class="pill ${on ? "p-on" : bad ? "p-bad" : "p-off"}">${esc(a.status_label)}</span></div>
-        <div class="st"><div><b>${baht(a.spend)}</b><span>ใช้ไป</span></div><div><b>${int(a.results)}</b><span>${esc(a.result_label)}</span></div>
-        <div><b>${a.cpr === null ? "-" : baht(a.cpr)}</b><span>ต่อผล</span></div><div><b>${int(a.impressions)}</b><span>เห็น</span></div></div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="grade"><i class="dot g-${a.grade}"></i> ${esc(a.grade_label)}</span>${a.goal_warn ? `<span class="gw">⚠️ เป้าหมายไม่ใช่ทักแชต</span>` : ""}<button class="more" data-open="${esc(a.ad_id)}">ดูบทวิเคราะห์</button><span style="flex:1"></span>${btn ? `<div style="width:150px;display:flex">${btn}</div>` : ""}</div></div>`;
-    }).join("") : '<div class="card empty">ไม่มีแอดที่วิ่งอยู่หรือหยุดไว้ล่าสุด</div>';
+    // รายการแอด: แอดทุกตัวในบัญชี (n-ads-insight list)
+    if (st.tab === "ads") renderAdsTab();
 
     fillSys(settings);
     aiFabSync(); renderPastBest(); renderOpp(); aiTeaseMaybe();
@@ -1203,18 +1223,110 @@
     $("t_prob").checked = settings.alert_ad_problem; $("t_daily").checked = settings.alert_daily_summary;
   }
 
+  // ---------- หน้า "แอด": แอดทุกตัวในบัญชี แบบตาราง (PC) / การ์ด (มือถือ) ----------
+  const AR = [["today", "วันนี้"], ["yesterday", "เมื่อวาน"], ["last_7d", "7 วัน"], ["last_30d", "30 วัน"], ["maximum", "ตั้งแต่เริ่ม"]];
+  const RK_SHORT = { ABOVE_AVERAGE: ["สูง", "good"], AVERAGE: ["เฉลี่ย", "ok"], BELOW_AVERAGE_35: ["ต่ำ 35%", "warn"], BELOW_AVERAGE_20: ["ต่ำ 20%", "bad"], BELOW_AVERAGE_10: ["ต่ำ 10%", "bad"] };
+  const ST_ORDER = { ACTIVE: 0, WITH_ISSUES: 1, DISAPPROVED: 1, PENDING_REVIEW: 2, IN_PROCESS: 2, PREAPPROVED: 2, PENDING_BILLING_INFO: 2, ADSET_PAUSED: 3, CAMPAIGN_PAUSED: 3, PAUSED: 3, ARCHIVED: 5 };
+  st.adf = st.adf || { range: null, status: "all", page: "", q: "", sort: "", dir: -1 };
+  async function adlFor(range) {
+    st.adlc = st.adlc || {};
+    const c = st.adlc[range]; if (c && Date.now() - c.at < 3 * 60e3) return c.d;
+    let d;
+    if (st.demo) d = { range, rows: st.data.snap.ads.map((a, i) => ({ ...a, adset_name: "ชุดโฆษณา " + (i + 1), page_id: i % 3 ? "p1" : "p2", page_name: i % 3 ? "เอ็นพร็อพ เพอร์ตี้" : "เพจทดลอง", budget_daily: [300, 50, 500][i % 3], budget_level: "adset", created: "2026-11-0" + ((i % 9) + 1) + "T10:00:00+0700", link: Math.round(a.clicks * 0.6), freq: a.reach ? a.impressions / a.reach : null, rank: { quality: "AVERAGE", engagement: i % 2 ? "ABOVE_AVERAGE" : "AVERAGE", conversion: i % 2 ? "BELOW_AVERAGE_35" : null } })), pages: [{ id: "p1", name: "เอ็นพร็อพ เพอร์ตี้" }, { id: "p2", name: "เพจทดลอง" }], notes: [] };
+    else {
+      const r = await fetch(st.api.replace(/\/n-ads\/?$/, "/n-ads-insight"), { method: "POST", headers: { authorization: "Bearer " + st.tok, "content-type": "application/json" }, body: JSON.stringify({ list: true, range }) });
+      d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "ดึงรายการแอดไม่สำเร็จ");
+    }
+    st.adlc[range] = { at: Date.now(), d }; return d;
+  }
+  const adlFind = (id) => { for (const c of Object.values(st.adlc || {})) { const a = c.d.rows?.find((x) => x.ad_id === id); if (a) return a; } return null; };
+  const budgetTxt = (a) => a.budget_daily ? `${baht(a.budget_daily, 0)}/วัน` : a.budget_life ? `${baht(a.budget_life, 0)} ทั้งชุด` : "-";
+  const budgetSub = (a) => a.budget_level === "campaign" ? "งบแคมเปญ" : "";
+  const rkCell = (v) => { const x = RK_SHORT[v]; return x ? `<span class="rk rk-${x[1]}">${x[0]}</span>` : `<span class="rk">-</span>`; };
+  function adToggle(a, canAds) {
+    if (!canAds) return "";
+    if (a.effective_status === "ACTIVE") return `<button class="swt on" data-act="pause" data-id="${esc(a.ad_id)}" aria-label="หยุดแอด ${esc(a.ad_name)}"><i></i>เปิดอยู่</button>`;
+    if (a.status === "PAUSED") return `<button class="swt" data-act="resume" data-id="${esc(a.ad_id)}" aria-label="เปิดแอด ${esc(a.ad_name)}"><i></i>ปิดอยู่</button>`;
+    return "";
+  }
+  function adFiltered(d) {
+    const f = st.adf, q = f.q.trim().toLowerCase();
+    let rows = d.rows.filter((a) => (f.status === "all" || (f.status === "on" ? a.effective_status === "ACTIVE" : f.status === "spent" ? a.spend > 0 : a.effective_status !== "ACTIVE"))
+      && (!f.page || a.page_id === f.page) && (!q || a.ad_name.toLowerCase().includes(q) || (a.adset_name || "").toLowerCase().includes(q)));
+    const key = f.sort, val = (a) => key === "cpr" ? (a.cpr ?? 1e12) * -1 : key === "budget" ? (a.budget_daily || 0) : key === "name" ? a.ad_name : key === "created" ? Date.parse(a.created || 0) || 0 : a[key] ?? 0;
+    rows = rows.slice().sort((x, y) => {
+      if (!key) return (ST_ORDER[x.effective_status] ?? 4) - (ST_ORDER[y.effective_status] ?? 4) || y.spend - x.spend || (Date.parse(y.created || 0) || 0) - (Date.parse(x.created || 0) || 0);
+      const a = val(x), b = val(y); return (typeof a === "string" ? a.localeCompare(b, "th") : a - b) * f.dir;
+    });
+    return rows;
+  }
+  async function renderAdsTab() {
+    const f = st.adf; f.range = f.range || st.range;
+    const canAds = can("ads");
+    const box = $("adList");
+    box.className = "adtab";
+    box.innerHTML = `<div class="adtools" id="adTools"><div class="seg" id="adRange">${AR.map(([k, n]) => `<button data-r="${k}" class="${k === f.range ? "on" : ""}">${n}</button>`).join("")}</div>
+      <div class="adflt"><select id="adSt" aria-label="สถานะแอด"><option value="all">ทุกสถานะ</option><option value="on">กำลังวิ่ง</option><option value="off">หยุด/ปิดอยู่</option><option value="spent">มีใช้เงินในช่วงนี้</option></select>
+      <select id="adPg" aria-label="เพจ"><option value="">ทุกเพจ</option></select><input id="adQ" type="search" placeholder="ค้นหาชื่อแอด" value="${esc(f.q)}"></div></div>
+      <div id="adSum" class="adsum"></div><div id="adBody"><div class="empty">กำลังดึงแอดทุกตัว…</div></div>`;
+    $("adSt").value = f.status;
+    $("adRange").onclick = (e) => { const b = e.target.closest("button[data-r]"); if (b) { f.range = b.dataset.r; renderAdsTab(); } };
+    $("adSt").onchange = () => { f.status = $("adSt").value; drawAds(); };
+    $("adPg").onchange = () => { f.page = $("adPg").value; drawAds(); };
+    $("adQ").oninput = () => { f.q = $("adQ").value; drawAds(); };
+    const want = f.range;
+    try {
+      const [d, bench] = await Promise.all([adlFor(want), benchGoals()]);
+      if (f.range !== want || !$("adBody")) return;
+      st.adView = { d, bench, canAds };
+      $("adPg").innerHTML = `<option value="">ทุกเพจ (${d.pages.length})</option>` + d.pages.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} (${d.rows.filter((a) => a.page_id === p.id).length})</option>`).join("");
+      if (f.page && !d.pages.some((p) => p.id === f.page)) f.page = "";
+      $("adPg").value = f.page;
+      drawAds();
+    } catch (e) {
+      if (f.range !== want || !$("adBody")) return;
+      $("adBody").innerHTML = `<div class="note warn">ดึงแอดทุกตัวไม่สำเร็จ: ${esc(e.message)} — แสดงเฉพาะแอดล่าสุดแทน</div><div class="adcards">${st.data.snap.ads.map((a) => adRow(a, canAds)).join("")}</div>`;
+    }
+  }
+  function drawAds() {
+    const v = st.adView; if (!v || !$("adBody")) return;
+    const { d, bench, canAds } = v, f = st.adf, rows = adFiltered(d), days = { last_7d: 7, last_30d: 30 }[f.range];
+    const cprCls = (a) => { const b = bench?.[GOAL_OF_LABEL[a.result_label]]?.cpr; return !a.cpr || !b ? "" : a.cpr <= b ? "c-good" : a.cpr > b * 1.3 ? "c-bad" : ""; };
+    const spent = rows.reduce((s, a) => s + a.spend, 0), byLabel = {};
+    rows.forEach((a) => { if (a.results) byLabel[a.result_label] = (byLabel[a.result_label] || 0) + a.results; });
+    const on = rows.filter((a) => a.effective_status === "ACTIVE"), budgetOn = on.reduce((s, a) => s + (a.budget_level === "adset" ? a.budget_daily || 0 : 0), 0);
+    $("adSum").innerHTML = `<span><b>${int(rows.length)}</b> แอด</span><span>กำลังวิ่ง <b>${int(on.length)}</b>${budgetOn ? ` · งบรวม <b>${baht(budgetOn, 0)}/วัน</b>` : ""}</span><span>ใช้ไป <b>${baht(spent, 0)}</b> ${esc(RLAB[f.range] || AR.find((x) => x[0] === f.range)[1])}</span>${Object.entries(byLabel).map(([k, n]) => `<span>${esc(k)} <b>${int(n)}</b> · เฉลี่ย <b>${baht(spent && n ? rows.filter((a) => a.result_label === k).reduce((s, a) => s + a.spend, 0) / n : null)}</b></span>`).join("")}`;
+    if (!rows.length) { $("adBody").innerHTML = `<div class="card empty">ไม่มีแอดตามที่เลือก</div>`; return; }
+    const th = (k, n, cls = "") => `<th class="${cls}"><button data-sort="${k}" class="${f.sort === k ? "on" : ""}">${n}${f.sort === k ? (f.dir > 0 ? " ▲" : " ▼") : ""}</button></th>`;
+    const table = `<div class="adtbl-wrap"><table class="adtbl"><thead><tr><th class="c-t">เปิด/ปิด</th>${th("name", "แอด", "c-n")}${th("budget", "งบ")}${th("spend", "ใช้ไป")}${days ? `<th>เฉลี่ย/วัน</th>` : ""}${th("reach", "คนเห็น")}${th("impressions", "เห็นทั้งหมด")}${th("freq", "เห็นซ้ำ")}${th("link", "คลิกลิงก์")}${th("results", "ผลลัพธ์")}${th("cpr", "ต้นทุน/ผล")}<th>คุณภาพ</th><th>มีส่วนร่วม</th><th>อัตราผล</th>${th("created", "สร้างเมื่อ")}</tr></thead><tbody>
+      ${rows.map((a) => `<tr class="${a.effective_status === "ACTIVE" ? "" : "off"}"><td class="c-t">${adToggle(a, canAds) || `<span class="pill p-off">${esc(a.status_label)}</span>`}</td>
+        <td class="c-n"><button class="anm" data-open="${esc(a.ad_id)}">${thumbHtml(a, "th sm")}<span><b>${esc(a.ad_name)}</b><small>${a.effective_status !== "ACTIVE" && a.status !== "PAUSED" ? `${esc(a.status_label)} · ` : ""}${esc(a.adset_name || a.campaign_name)}${a.page_name ? ` · ${esc(a.page_name)}` : ""}</small></span></button></td>
+        <td>${budgetTxt(a)}${budgetSub(a) ? `<small>${budgetSub(a)}</small>` : ""}</td><td><b>${baht(a.spend, 0)}</b></td>${days ? `<td>${a.spend ? baht(a.spend / days, 0) : "-"}</td>` : ""}
+        <td>${a.reach ? int(a.reach) : "-"}</td><td>${a.impressions ? int(a.impressions) : "-"}</td><td>${a.freq ? pct1(a.freq) : "-"}</td><td>${a.link ? int(a.link) : "-"}</td>
+        <td>${a.results ? `<b>${int(a.results)}</b><small>${esc(a.result_label)}</small>` : "-"}</td><td class="${cprCls(a)}">${a.cpr ? baht(a.cpr) : "-"}</td>
+        <td>${rkCell(a.rank?.quality)}</td><td>${rkCell(a.rank?.engagement)}</td><td>${rkCell(a.rank?.conversion)}</td><td>${a.created ? dDate(a.created) : "-"}</td></tr>`).join("")}</tbody></table></div>`;
+    const cards = `<div class="adcards">${rows.map((a) => `<div class="card adc ${a.effective_status === "ACTIVE" ? "" : "off"}"><button class="anm" data-open="${esc(a.ad_id)}">${thumbHtml(a, "th sm")}<span><b>${esc(a.ad_name)}</b><small><span class="pill ${a.effective_status === "ACTIVE" ? "p-on" : "p-off"}">${esc(a.status_label)}</span> งบ ${budgetTxt(a)}${a.page_name ? ` · ${esc(a.page_name)}` : ""}</small></span></button>
+        <div class="acg"><div><span>ใช้ไป</span><b>${baht(a.spend, 0)}</b>${days && a.spend ? `<small>เฉลี่ย ${baht(a.spend / days, 0)}/วัน</small>` : ""}</div><div><span>${esc(a.result_label)}</span><b>${int(a.results)}</b></div><div><span>ต้นทุน/${esc(a.result_label)}</span><b class="${cprCls(a)}">${a.cpr ? baht(a.cpr) : "-"}</b></div>
+        <div><span>คนเห็น</span><b>${int(a.reach)}</b></div><div><span>เห็นซ้ำ</span><b>${a.freq ? pct1(a.freq) : "-"}</b></div><div><span>คลิกลิงก์</span><b>${int(a.link)}</b></div></div>
+        ${a.rank && (a.rank.quality || a.rank.engagement || a.rank.conversion) ? `<div class="acr">คะแนน Meta: คุณภาพ ${rkCell(a.rank.quality)} มีส่วนร่วม ${rkCell(a.rank.engagement)} อัตราผล ${rkCell(a.rank.conversion)}</div>` : ""}
+        <div class="acb"><button class="more" data-open="${esc(a.ad_id)}">ดูบทวิเคราะห์</button><span style="flex:1"></span>${adToggle(a, canAds)}</div></div>`).join("")}</div>`;
+    $("adBody").innerHTML = table + cards + (d.notes?.length ? `<p class="help">บางส่วนดึงจาก Facebook ไม่ได้: ${esc(d.notes.join(" · "))}</p>` : "") + `<p class="help">ต้นทุนสีเขียว = ถูกกว่าค่าเฉลี่ย 30 วันของบัญชี · สีแดง = แพงกว่าเกิน 30% · คะแนน Meta ขึ้นเมื่อแอดมีคนเห็นมากพอ</p>`;
+    $("adBody").querySelectorAll("button[data-sort]").forEach((b) => b.onclick = () => { const k = b.dataset.sort; if (f.sort === k) f.dir = -f.dir; else { f.sort = k; f.dir = k === "name" ? 1 : -1; } drawAds(); });
+  }
+
   // ---------- ปุ่มเปิด/หยุดแอด ----------
   $("adList").onclick = $("runList").onclick = (e) => {
     const o = e.target.closest("[data-open]"); if (o) { openAdDetail(o.dataset.open); return; }
     const b = e.target.closest("button[data-act]"); if (!b) return;
-    const ad = st.data.snap.ads.find((a) => a.ad_id === b.dataset.id), pause = b.dataset.act === "pause";
+    const ad = st.data.snap.ads.find((a) => a.ad_id === b.dataset.id) || adlFind(b.dataset.id), pause = b.dataset.act === "pause";
     sheet(`<h3>${pause ? "หยุด" : "เปิด"}แอดนี้?</h3><p>${esc(ad.ad_name)}</p>
       <p>${pause ? "แอดจะหยุดใช้เงินทันที เปิดใหม่ได้ภายหลัง" : "แอดจะกลับมาใช้เงินตามงบที่ตั้งไว้"}</p>
       <div class="row2"><button class="btn grey" id="cancelB">ยกเลิก</button><button class="btn" id="okB">${pause ? "หยุดเลย" : "เปิดเลย"}</button></div>`);
     $("cancelB").onclick = closeSheet;
     $("okB").onclick = async () => {
       $("okB").disabled = true;
-      try { await api("/api/ad", { body: { ad_id: ad.ad_id, action: pause ? "pause" : "resume" } }); closeSheet(); toast(pause ? "หยุดแอดแล้ว" : "เปิดแอดแล้ว"); await reload(); }
+      try { await api("/api/ad", { body: { ad_id: ad.ad_id, action: pause ? "pause" : "resume" } }); closeSheet(); toast(pause ? "หยุดแอดแล้ว" : "เปิดแอดแล้ว"); st.adlc = {}; await reload(); }
       catch (err) { toast(err.message); $("okB").disabled = false; }
     };
   };
@@ -1469,7 +1581,7 @@
   async function openAdDetail(id, range) {
     range = range || st.adxRange || "last_7d"; st.adxRange = range;
     const seq = (st.adxSeq = (st.adxSeq || 0) + 1);
-    const base = st.data.snap.ads.find((x) => x.ad_id === id); if (!base) return;
+    const base = st.data.snap.ads.find((x) => x.ad_id === id) || adlFind(id); if (!base) return;
     const head = `<div class="adx-hd">${thumbHtml(base, "th lg")}<div class="adx-t"><h3>${esc(base.ad_name)}</h3><div class="am"><span class="pill ${base.effective_status === "ACTIVE" ? "p-on" : "p-off"}">${esc(base.status_label)}</span>${base.goal_label ? `<span class="${base.goal_warn ? "gw" : ""}">${base.goal_warn ? "⚠️ " : ""}เป้าหมาย: ${esc(base.goal_label)}</span>` : ""}${base.campaign_name ? `<span>${esc(base.campaign_name)}</span>` : ""}</div></div></div>
       <div class="seg adx-seg" id="adxSeg">${["today", "yesterday", "last_7d", "maximum"].map((r) => `<button data-r="${r}" class="${r === range ? "on" : ""}">${{ today: "วันนี้", yesterday: "เมื่อวาน", last_7d: "7 วัน", maximum: "ตั้งแต่เริ่ม" }[r]}</button>`).join("")}</div>`;
     sheet(`<div class="adx">${head}<div id="adxBody"><div class="empty">กำลังวิเคราะห์…</div></div></div>`);
